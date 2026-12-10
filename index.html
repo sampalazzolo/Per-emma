@@ -1,21 +1,23 @@
+;```html
 <!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Per Emma! 🐚</title>
+    <title>Per Emma!</title>
     <style>
-        /* Palette morbida crema/pesca/blush con accenti blu oceano e sirena */
+        /* Palette notturna blu profondo con accenti azzurro luna */
         :root {
-            --bg-cream: #fffaf5;
-            --bg-peach: #ffe8d6;
-            --bg-blush: #ffcad4;
-            --ocean-deep: #1d70b8;
-            --ocean-sky: #38bdf8;
-            --ocean-mid: #0284c7;
-            --text-dark: #3b2832;
-            --text-soft: #755c68;
-            --card-surface: rgba(255, 255, 255, 0.95);
+            --night-top: #070d1f;
+            --night-mid: #0f1c3f;
+            --night-bot: #162955;
+            --card-bg: rgba(13, 24, 54, 0.88);
+            --card-border: rgba(125, 211, 252, 0.36);
+            --moon-glow: #fde68a;
+            --sky-accent: #38bdf8;
+            --sky-light: #bae6fd;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
         }
 
         * {
@@ -27,8 +29,8 @@
 
         body {
             font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background: linear-gradient(155deg, var(--bg-cream) 0%, var(--bg-peach) 55%, var(--bg-blush) 100%);
-            color: var(--text-dark);
+            background: linear-gradient(160deg, var(--night-top) 0%, var(--night-mid) 52%, var(--night-bot) 100%);
+            color: var(--text-main);
             min-height: 100vh;
             min-height: 100dvh;
             display: flex;
@@ -39,8 +41,8 @@
             position: relative;
         }
 
-        /* Bollicine traslucide fluttuanti sullo sfondo */
-        .bubbles-layer {
+        /* Cielo stellato sullo sfondo */
+        .night-sky {
             position: fixed;
             inset: 0;
             pointer-events: none;
@@ -48,986 +50,882 @@
             z-index: 0;
         }
 
-        .bubble {
+        .star {
             position: absolute;
+            background: #ffffff;
             border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.92), rgba(56, 189, 248, 0.22));
-            border: 1.5px solid rgba(56, 189, 248, 0.38);
-            animation: floatBubble 6s ease-in-out infinite;
+            box-shadow: 0 0 8px rgba(186, 230, 253, 0.9);
+            animation: twinkle 3.2s ease-in-out infinite;
         }
 
-        .b1 { width: 32px; height: 32px; top: 8%; left: 9%; animation-delay: 0s; }
-        .b2 { width: 20px; height: 20px; top: 20%; right: 12%; animation-delay: 1.4s; }
-        .b3 { width: 40px; height: 40px; bottom: 12%; left: 10%; animation-delay: 2.5s; }
-        .b4 { width: 24px; height: 24px; bottom: 22%; right: 9%; animation-delay: 0.8s; }
-        .b5 { width: 16px; height: 16px; top: 52%; left: 5%; animation-delay: 3.1s; }
+        .s1 { width: 3px; height: 3px; top: 7%; left: 10%; }
+        .s2 { width: 4px; height: 4px; top: 13%; right: 14%; animation-delay: 0.7s; }
+        .s3 { width: 2.5px; height: 2.5px; top: 24%; left: 7%; animation-delay: 1.4s; }
+        .s4 { width: 3.5px; height: 3.5px; top: 36%; right: 8%; animation-delay: 2.1s; }
+        .s5 { width: 3px; height: 3px; bottom: 22%; left: 11%; animation-delay: 0.4s; }
+        .s6 { width: 4px; height: 4px; bottom: 13%; right: 12%; animation-delay: 1.8s; }
+        .s7 { width: 2.5px; height: 2.5px; top: 5%; left: 50%; animation-delay: 1.1s; }
+        .s8 { width: 3px; height: 3px; bottom: 7%; left: 45%; animation-delay: 2.5s; }
+        .s9 { width: 2.5px; height: 2.5px; top: 52%; left: 4%; animation-delay: 1.6s; }
+        .s10 { width: 3px; height: 3px; top: 62%; right: 5%; animation-delay: 0.9s; }
 
-        @keyframes floatBubble {
-            0%, 100% { transform: translateY(0) scale(1); }
-            50% { transform: translateY(-14px) scale(1.06); }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.25; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.25); }
         }
 
-        /* Card principale mobile-first */
-        .app-card {
+        /* Card centrale vetro notturno */
+        .card {
             position: relative;
             z-index: 10;
             width: 100%;
             max-width: 420px;
-            background: var(--card-surface);
-            border: 2.5px solid #ffffff;
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid var(--card-border);
             border-radius: 28px;
-            padding: 24px 20px;
-            box-shadow: 0 20px 44px -14px rgba(29, 112, 184, 0.18), 0 12px 26px -10px rgba(244, 63, 94, 0.14);
+            padding: 20px 18px;
+            box-shadow: 0 24px 48px -12px rgba(2, 6, 23, 0.85), 0 0 30px rgba(56, 189, 248, 0.16);
         }
 
-        /* Intestazione con badge e onde blu */
-        .top-bar {
+        /* Header condiviso notturno */
+        .header-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
             margin-bottom: 10px;
         }
 
-        .badge-emma {
+        .badge {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: linear-gradient(135deg, #fff1f2 0%, #e0f2fe 100%);
-            border: 1.5px solid #bae6fd;
-            color: var(--ocean-deep);
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(125, 211, 252, 0.36);
+            color: var(--sky-light);
             font-weight: 800;
-            font-size: 14px;
-            padding: 6px 14px;
+            font-size: 13px;
+            padding: 5px 13px;
             border-radius: 999px;
         }
 
-        .mermaid-accent {
+        .night-tag {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            font-size: 20px;
+            font-size: 17px;
+            opacity: 0.92;
         }
 
-        .wave-svg {
+        .wave-divider {
             width: 100%;
-            height: 14px;
-            margin-bottom: 18px;
+            height: 12px;
             display: block;
+            margin-bottom: 14px;
         }
 
         /* Gestione schermate */
         .screen {
             display: none;
-            animation: screenIn 0.28s ease-out forwards;
+            animation: fadeIn 0.32s ease-out forwards;
         }
 
         .screen.active {
             display: block;
         }
 
-        @keyframes screenIn {
+        @keyframes fadeIn {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ================= SCREEN 1: INTRO ================= */
-        .intro-heading {
-            font-size: 24px;
-            line-height: 1.32;
-            font-weight: 800;
-            color: var(--text-dark);
-            margin-bottom: 24px;
-            letter-spacing: -0.02em;
-        }
-
-        .intro-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .btn-accept {
-            width: 100%;
-            border: none;
-            border-radius: 18px;
-            padding: 16px 20px;
-            font-size: 17px;
-            font-weight: 800;
-            color: #ffffff;
-            background: linear-gradient(135deg, #f43f5e 0%, var(--ocean-deep) 100%);
-            box-shadow: 0 10px 22px -6px rgba(29, 112, 184, 0.42);
-            cursor: pointer;
-            transition: transform 0.15s ease;
-        }
-
-        .btn-accept:active {
-            transform: scale(0.97);
-        }
-
-        .btn-no {
-            width: 100%;
-            background: #fffaf5;
-            border: 1.5px solid #ffcad4;
-            border-radius: 16px;
-            padding: 13px 18px;
-            font-size: 15px;
-            font-weight: 800;
-            color: var(--text-soft);
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .btn-no.stage-davvero {
-            background: #fff1f2;
-            border-color: #fda4af;
-            color: #e11d48;
-            transform: scale(1.02);
-        }
-
-        .btn-no.stage-pointer {
-            background: #f0f9ff;
-            border-color: #7dd3fc;
-            color: var(--ocean-deep);
-        }
-
-        .btn-no:active {
-            transform: scale(0.97);
-        }
-
-        @keyframes bounceUpwards {
-            0%, 100% { transform: translateY(0); }
-            35% { transform: translateY(-8px); }
-            70% { transform: translateY(2px); }
-        }
-
-        .bounce-up {
-            animation: bounceUpwards 0.36s ease;
-        }
-
-        /* ================= SCREEN 2: MINI-GIOCO ================= */
-        .game-top-bar {
+        /* ================= SCHERMATA 1: MINI-GIOCO ================= */
+        .game-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
-        .game-title {
-            font-size: 14px;
+        .game-heading {
+            font-size: 14.5px;
             font-weight: 800;
             line-height: 1.3;
-            color: var(--text-dark);
+            color: #f8fafc;
         }
 
-        .step-counter {
+        .counter-pill {
             flex-shrink: 0;
-            background: #e0f2fe;
-            border: 1.5px solid #7dd3fc;
-            color: var(--ocean-deep);
+            background: rgba(56, 189, 248, 0.18);
+            border: 1.5px solid var(--sky-accent);
+            color: var(--sky-light);
             font-weight: 800;
             font-size: 13px;
             padding: 5px 12px;
             border-radius: 999px;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
         }
 
-        #game-arena {
+        /* Barra di progresso schiaffetti */
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(7, 13, 31, 0.8);
+            border: 1px solid rgba(125, 211, 252, 0.28);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #38bdf8 0%, #fde68a 100%);
+            border-radius: 999px;
+            transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+        }
+
+        #sleep-arena {
             position: relative;
             width: 100%;
-            height: 285px;
+            height: 295px;
             border-radius: 22px;
             overflow: hidden;
-            border: 2.5px solid #ffffff;
-            background: linear-gradient(180deg, #bae6fd 0%, #ffe8d6 50%, #ffcad4 84%, #bae6fd 100%);
-            box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.8), 0 10px 24px -8px rgba(29, 112, 184, 0.25);
+            border: 1.5px solid rgba(125, 211, 252, 0.35);
+            background: linear-gradient(180deg, #09132e 0%, #102048 65%, #162b5c 100%);
+            box-shadow: inset 0 0 24px rgba(2, 6, 23, 0.75);
+            cursor: pointer;
             user-select: none;
+            touch-action: manipulation;
         }
 
-        .arena-bg-svg {
-            position: absolute;
-            inset: 0;
+        #samuele-svg {
             width: 100%;
             height: 100%;
+            display: block;
             pointer-events: none;
         }
 
-        .peak-flag {
-            position: absolute;
-            top: 16px;
-            right: 22px;
-            font-size: 24px;
-            pointer-events: none;
-            z-index: 5;
-            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
+        .tap-hint {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-top: 10px;
         }
 
-        #mouse-sprite {
+        /* Animazione Zzz */
+        .zzz-float {
+            animation: zzzRise 2.4s ease-in-out infinite;
+        }
+        .zzz-2 { animation-delay: 0.8s; }
+        .zzz-3 { animation-delay: 1.6s; }
+
+        @keyframes zzzRise {
+            0%, 100% { transform: translateY(0); opacity: 0.4; }
+            50% { transform: translateY(-7px); opacity: 1; }
+        }
+
+        /* Shake al colpo */
+        @keyframes hitShake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            20% { transform: translate(-8px, 2px) rotate(-1.4deg); }
+            40% { transform: translate(8px, -2px) rotate(1.4deg); }
+            60% { transform: translate(-5px, 1px) rotate(-0.9deg); }
+            80% { transform: translate(5px, -1px) rotate(0.9deg); }
+        }
+
+        .shake-hit {
+            animation: hitShake 0.32s ease-in-out;
+        }
+
+        /* Mano animata dello schiaffo */
+        .slap-hand {
             position: absolute;
-            font-size: 30px;
+            font-size: 38px;
             line-height: 1;
-            z-index: 10;
+            z-index: 25;
             pointer-events: none;
-            transition: left 0.3s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-            filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.16));
+            transform: translate(-50%, -50%);
+            animation: slapMotion 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        #spawn-target {
+        @keyframes slapMotion {
+            0% { opacity: 0; transform: translate(-15%, -75%) rotate(32deg) scale(1.3); }
+            35% { opacity: 1; transform: translate(-55%, -45%) rotate(-18deg) scale(0.95); }
+            100% { opacity: 0; transform: translate(-65%, -35%) rotate(-24deg) scale(0.85); }
+        }
+
+        /* Effetto impatto 💥 */
+        .slap-boom {
             position: absolute;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.96);
-            border: 2.5px solid var(--ocean-sky);
-            box-shadow: 0 8px 18px rgba(2, 132, 199, 0.26);
-            font-size: 32px;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 20;
-            padding: 0;
+            font-size: 28px;
+            line-height: 1;
+            z-index: 24;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            animation: boomPop 0.45s ease-out forwards;
         }
 
-        #spawn-target.visible {
-            display: flex;
-            animation: targetPop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        @keyframes boomPop {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+            40% { opacity: 1; transform: translate(-50%, -50%) scale(1.25); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1.5); }
         }
 
-        #spawn-target:active {
-            transform: scale(0.86);
-        }
-
-        @keyframes targetPop {
-            0% { transform: scale(0.35); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        @keyframes arenaShake {
-            0%, 100% { transform: translateX(0); }
-            20% { transform: translateX(-7px); }
-            40% { transform: translateX(7px); }
-            60% { transform: translateX(-5px); }
-            80% { transform: translateX(5px); }
-        }
-
-        .shake-active {
-            animation: arenaShake 0.32s ease-in-out;
-        }
-
-        .popup-toast {
+        /* Popup scritta schiaffo */
+        .slap-label {
             position: absolute;
             z-index: 30;
             pointer-events: none;
-            font-weight: 800;
-            font-size: 13px;
-            padding: 4px 10px;
+            background: #0f1c3f;
+            color: #fde68a;
+            border: 1.5px solid #38bdf8;
             border-radius: 999px;
-            white-space: nowrap;
-            transform: translate(-50%, 0);
-            animation: floatToast 0.85s ease-out forwards;
+            padding: 4px 11px;
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: 0 4px 14px rgba(2, 6, 23, 0.65);
+            transform: translate(-50%, -50%);
+            animation: popSlapText 0.8s ease-out forwards;
         }
 
-        .toast-caballo {
-            background: #ffffff;
-            color: var(--ocean-deep);
-            border: 1.5px solid var(--ocean-sky);
-            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+        @keyframes popSlapText {
+            0% { opacity: 0; transform: translate(-50%, -20%) scale(0.75); }
+            25% { opacity: 1; transform: translate(-50%, -65%) scale(1.08); }
+            100% { opacity: 0; transform: translate(-50%, -135%) scale(0.95); }
         }
 
-        .toast-up {
-            background: #e0f2fe;
-            color: var(--ocean-deep);
-            border: 1px solid #bae6fd;
-        }
-
-        @keyframes floatToast {
-            0% { opacity: 0; transform: translate(-50%, 4px) scale(0.85); }
-            20% { opacity: 1; transform: translate(-50%, -6px) scale(1.05); }
-            100% { opacity: 0; transform: translate(-50%, -36px) scale(0.95); }
-        }
-
-        .confetti-bubble {
+        /* Coriandoli stellati vittoria */
+        .confetti {
             position: absolute;
-            top: -12px;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
+            top: -14px;
+            font-size: 14px;
+            line-height: 1;
             z-index: 35;
             pointer-events: none;
-            animation: bubbleFall 1.15s ease-in forwards;
+            animation: confettiDrop 1.15s ease-in forwards;
         }
 
-        @keyframes bubbleFall {
-            0% { transform: translateY(0) scale(0.8); opacity: 1; }
-            100% { transform: translateY(295px) scale(1.2); opacity: 0; }
+        @keyframes confettiDrop {
+            0% { transform: translateY(0) rotate(0deg) scale(0.85); opacity: 1; }
+            100% { transform: translateY(310px) rotate(180deg) scale(1.15); opacity: 0; }
         }
 
-        /* ================= SCREEN 3: INVITO & FEEDBACK ================= */
-        .form-section {
+        /* ================= SCHERMATA 2: ORARIO SABATO & VILLA ADRIANA ================= */
+        .section-block {
             margin-bottom: 18px;
         }
 
-        .form-label {
-            font-size: 16px;
+        .section-title {
+            font-size: 16.5px;
             font-weight: 800;
-            color: var(--text-dark);
+            color: #f8fafc;
             margin-bottom: 10px;
+            line-height: 1.3;
         }
 
-        .days-row {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
+        .time-card {
+            background: rgba(15, 28, 63, 0.88);
+            border: 1.5px solid rgba(125, 211, 252, 0.3);
+            border-radius: 18px;
+            padding: 14px;
         }
 
-        .day-pill {
-            background: #fffaf5;
-            border: 1.5px solid #ffcad4;
-            border-radius: 14px;
-            padding: 12px 6px;
-            font-size: 14px;
+        .time-input-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .time-label {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--sky-light);
+        }
+
+        .time-input {
+            background: #070d1f;
+            color: #fde68a;
+            border: 1.5px solid #38bdf8;
+            border-radius: 13px;
+            padding: 9px 14px;
+            font-size: 18px;
             font-weight: 800;
-            color: var(--text-dark);
-            cursor: pointer;
-            text-align: center;
-            transition: all 0.16s ease;
+            font-family: inherit;
+            outline: none;
+            color-scheme: dark;
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
         }
 
-        .day-pill.selected {
-            background: linear-gradient(135deg, #fff1f2 0%, #e0f2fe 100%);
-            border-color: var(--ocean-mid);
-            color: var(--ocean-deep);
-            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+        .time-input:focus {
+            border-color: #fde68a;
+            box-shadow: 0 0 16px rgba(253, 230, 138, 0.35);
         }
 
-        .activities-col {
+        /* Curiosità Villa Adriana */
+        .facts-list {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 9px;
         }
 
-        .activity-item {
-            width: 100%;
-            background: #fffaf5;
-            border: 1.5px solid #ffcad4;
+        .fact-card {
+            background: rgba(15, 28, 63, 0.85);
+            border: 1.5px solid rgba(125, 211, 252, 0.24);
             border-radius: 15px;
             padding: 12px 14px;
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--text-dark);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: pointer;
-            text-align: left;
-            transition: all 0.16s ease;
+            box-shadow: inset 0 0 14px rgba(7, 13, 31, 0.45);
         }
 
-        .activity-item.selected {
-            background: linear-gradient(135deg, #fff1f2 0%, #e0f2fe 100%);
-            border-color: var(--ocean-mid);
-            color: var(--ocean-deep);
-            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+        .fact-desc {
+            font-size: 13px;
+            line-height: 1.44;
+            color: #e2e8f0;
+            font-weight: 600;
         }
 
-        .check-circle {
-            width: 21px;
-            height: 21px;
-            border-radius: 50%;
-            border: 1.5px solid #cbd5e1;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            background: #ffffff;
-            color: transparent;
-            flex-shrink: 0;
-        }
-
-        .activity-item.selected .check-circle {
-            background: var(--ocean-mid);
-            border-color: var(--ocean-mid);
-            color: #ffffff;
-        }
-
-        .slider-card {
-            background: linear-gradient(135deg, #fff5f7 0%, #f0f9ff 100%);
-            border: 1.5px solid #bae6fd;
-            border-radius: 16px;
-            padding: 13px 14px;
-        }
-
-        .slider-status {
-            font-size: 15px;
-            font-weight: 800;
-            color: var(--ocean-deep);
-            margin-bottom: 10px;
-            text-align: center;
-        }
-
-        input[type="range"] {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 100%;
-            height: 8px;
-            border-radius: 999px;
-            background: linear-gradient(90deg, #fda4af 0%, var(--ocean-sky) 100%);
-            outline: none;
-        }
-
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: #ffffff;
-            border: 3px solid var(--ocean-deep);
-            box-shadow: 0 3px 10px rgba(29, 112, 184, 0.35);
-            cursor: pointer;
-        }
-
-        input[type="range"]::-moz-range-thumb {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: #ffffff;
-            border: 3px solid var(--ocean-deep);
-            box-shadow: 0 3px 10px rgba(29, 112, 184, 0.35);
-            cursor: pointer;
-        }
-
-        .slider-legend {
-            display: flex;
-            justify-content: space-between;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text-soft);
-            margin-top: 6px;
-        }
-
-        .validation-alert {
-            color: #e11d48;
+        .error-text {
+            display: none;
+            color: #fda4af;
             font-size: 13px;
             font-weight: 700;
             text-align: center;
             margin-bottom: 10px;
-            display: none;
+            background: rgba(244, 63, 94, 0.14);
+            border: 1px solid rgba(253, 164, 175, 0.35);
+            border-radius: 12px;
+            padding: 8px 12px;
         }
 
-        .action-stack {
+        .submit-stack {
             display: flex;
             flex-direction: column;
             gap: 8px;
         }
 
-        .btn-wa {
+        .btn-whatsapp {
             width: 100%;
             border: none;
             border-radius: 16px;
             padding: 15px 18px;
-            font-size: 16px;
+            font-size: 15.5px;
             font-weight: 800;
             color: #ffffff;
-            background: linear-gradient(135deg, #22c55e 0%, var(--ocean-mid) 100%);
-            box-shadow: 0 10px 20px -6px rgba(2, 132, 199, 0.38);
+            background: linear-gradient(135deg, #10b981 0%, #0284c7 100%);
+            box-shadow: 0 10px 22px -6px rgba(14, 165, 233, 0.45);
             cursor: pointer;
-            transition: transform 0.15s ease;
+            transition: transform 0.14s ease;
+            touch-action: manipulation;
         }
 
-        .btn-wa:active {
+        .btn-whatsapp:active {
             transform: scale(0.97);
         }
 
-        .btn-copy-fallback {
+        .btn-copy {
             width: 100%;
-            background: #f0f9ff;
-            border: 1.5px solid #bae6fd;
-            color: var(--ocean-deep);
+            background: rgba(56, 189, 248, 0.12);
+            border: 1.5px solid rgba(125, 211, 252, 0.3);
+            color: var(--sky-light);
             border-radius: 14px;
             padding: 11px 14px;
             font-size: 13px;
             font-weight: 800;
             cursor: pointer;
-            transition: transform 0.15s ease;
+            touch-action: manipulation;
         }
 
-        .btn-copy-fallback:active {
+        .btn-copy:active {
             transform: scale(0.98);
         }
 
-        .summary-preview {
+        .btn-back {
+            width: 100%;
+            background: transparent;
+            border: 1px dashed rgba(148, 163, 184, 0.35);
+            color: var(--text-muted);
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            touch-action: manipulation;
+            margin-top: 2px;
+        }
+
+        .btn-back:active {
+            transform: scale(0.98);
+        }
+
+        .summary-box {
             display: none;
             margin-top: 12px;
-            background: #f0f9ff;
-            border: 1.5px solid #bae6fd;
+            background: rgba(7, 13, 31, 0.78);
+            border: 1px solid rgba(125, 211, 252, 0.3);
             border-radius: 14px;
             padding: 12px;
             font-size: 13px;
             line-height: 1.45;
-            color: var(--text-dark);
+            color: #e2e8f0;
             white-space: pre-line;
             font-weight: 600;
+        }
+
+        /* Toast notifica copia */
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f1c3f;
+            color: #f8fafc;
+            border: 1.5px solid #38bdf8;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: 0 10px 25px rgba(2, 6, 23, 0.8);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+            z-index: 100;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
     </style>
 </head>
 <body>
 
-    <!-- Bollicine decorative fluttuanti -->
-    <div class="bubbles-layer" aria-hidden="true">
-        <div class="bubble b1"></div>
-        <div class="bubble b2"></div>
-        <div class="bubble b3"></div>
-        <div class="bubble b4"></div>
-        <div class="bubble b5"></div>
+    <!-- Cielo stellato sullo sfondo -->
+    <div class="night-sky" aria-hidden="true">
+        <div class="star s1"></div>
+        <div class="star s2"></div>
+        <div class="star s3"></div>
+        <div class="star s4"></div>
+        <div class="star s5"></div>
+        <div class="star s6"></div>
+        <div class="star s7"></div>
+        <div class="star s8"></div>
+        <div class="star s9"></div>
+        <div class="star s10"></div>
     </div>
 
-    <main class="app-card">
-        <!-- Intestazione comune -->
-        <header class="top-bar">
-            <span class="badge-emma">Per Emma! 🐚</span>
-            <span class="mermaid-accent" aria-hidden="true">
-                <!-- Piccola conchiglia SVG stilizzata -->
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d70b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 20c5.5 0 9-3.8 9-8.5C21 7.2 17 4 12 4S3 7.2 3 11.5C3 16.2 6.5 20 12 20z"/>
-                    <path d="M12 4v16M7.5 5.5L11 20M16.5 5.5L13 20"/>
-                </svg>
-                🧜‍♀️
-            </span>
+    <main class="card">
+        <!-- Header condiviso notturno -->
+        <header class="header-row">
+            <span class="badge">Per Emma!</span>
+            <span class="night-tag" aria-hidden="true">🌙</span>
         </header>
 
-        <!-- Divisore onda blu -->
-        <svg class="wave-svg" viewBox="0 0 360 14" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0,7 Q30,1 60,7 T120,7 T180,7 T240,7 T300,7 T360,7" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Onda notturna azzurro luna -->
+        <svg class="wave-divider" viewBox="0 0 360 12" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,6 Q30,1 60,6 T120,6 T180,6 T240,6 T300,6 T360,6" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
         </svg>
 
         <!-- ================================================= -->
-        <!-- SCREEN 1: INTRO                                   -->
+        <!-- SCHERMATA 1: MINI-GIOCO SVEGLIA SAMUELE (PROFILO) -->
         <!-- ================================================= -->
         <section id="screen-1" class="screen active">
-            <h1 class="intro-heading">Emma, stavolta in tempo! Ti voglio chiedere una cosa!</h1>
-            <div class="intro-buttons">
-                <button type="button" id="btn-start" class="btn-accept" onclick="startGame()">Va bene...dai...</button>
-                <button type="button" id="btn-no" class="btn-no" onclick="handleNoClick()">No!</button>
+            <div class="game-bar">
+                <p class="game-heading">Samuele dorme come sempre!!! Sveglialo! 👋</p>
+                <span id="slap-counter" class="counter-pill">0 / 5</span>
             </div>
+
+            <!-- Barra di progresso dei 5 colpi -->
+            <div class="progress-track" aria-hidden="true">
+                <div id="slap-progress" class="progress-fill"></div>
+            </div>
+
+            <div id="sleep-arena">
+                <!-- Illustrazione SVG vista di PROFILO/LATERALE di Samuele che dorme di notte -->
+                <svg id="samuele-svg" viewBox="0 0 360 295" preserveAspectRatio="xMidYMid meet">
+                    <defs>
+                        <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#fde68a" stop-opacity="0.45"/>
+                            <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="blanketGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#1d4ed8"/>
+                            <stop offset="55%" stop-color="#1e3a8a"/>
+                            <stop offset="100%" stop-color="#0f172a"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Finestra notturna sul muro dietro (a sinistra) -->
+                    <g id="night-window">
+                        <rect x="26" y="24" width="112" height="128" rx="12" fill="#060b19" stroke="#334155" stroke-width="4"/>
+                        <circle cx="64" cy="64" r="32" fill="url(#moonGlow)"/>
+                        <path d="M68,46 A18,18 0 1,0 82,76 A14,14 0 1,1 68,46 Z" fill="#fde68a"/>
+                        <circle cx="108" cy="48" r="2" fill="#ffffff"/>
+                        <circle cx="118" cy="76" r="1.5" fill="#bae6fd"/>
+                        <circle cx="48" cy="106" r="1.8" fill="#ffffff"/>
+                        <circle cx="102" cy="116" r="2" fill="#fde68a"/>
+                        <line x1="82" y1="24" x2="82" y2="152" stroke="#334155" stroke-width="3.5"/>
+                        <line x1="26" y1="88" x2="138" y2="88" stroke="#334155" stroke-width="3.5"/>
+                        <rect x="20" y="150" width="124" height="7" rx="3.5" fill="#475569"/>
+                    </g>
+
+                    <!-- Nuvoletta dei sogni con cavallo 🐴 -->
+                    <g id="dream-cloud">
+                        <circle cx="222" cy="128" r="4.5" fill="#1e293b" stroke="#7dd3fc" stroke-width="1.5"/>
+                        <circle cx="234" cy="112" r="7" fill="#1e293b" stroke="#7dd3fc" stroke-width="1.5"/>
+                        <path d="M248,46 C248,32 269,29 278,38 C288,28 312,32 314,47 C327,50 331,68 319,78 C323,91 306,101 293,95 C283,104 261,102 255,92 C240,94 232,78 241,66 C234,56 240,47 248,46 Z" fill="#162955" stroke="#7dd3fc" stroke-width="2"/>
+                        <text x="281" y="75" text-anchor="middle" font-size="29">🐴</text>
+                    </g>
+
+                    <!-- Zzz fluttuanti -->
+                    <g id="zzz-group" fill="#7dd3fc" font-weight="800">
+                        <text x="192" y="125" font-size="14" class="zzz-float">Z</text>
+                        <text x="176" y="106" font-size="18" class="zzz-float zzz-2">z</text>
+                        <text x="160" y="85" font-size="22" class="zzz-float zzz-3">Z</text>
+                    </g>
+
+                    <!-- Struttura letto vista laterale -->
+                    <rect x="314" y="132" width="16" height="150" rx="7" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+                    <rect x="24" y="232" width="302" height="50" rx="10" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+
+                    <!-- Cuscino morbido a destra -->
+                    <path d="M226,184 Q268,172 312,186 Q318,208 308,224 Q265,230 222,218 Q216,200 226,184 Z" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/>
+
+                    <!-- Samuele visto di PROFILO -->
+                    <g id="samuele-head">
+                        <rect x="206" y="192" width="24" height="22" rx="8" fill="#e5b899"/>
+                        <path d="M226,142 C252,142 266,162 262,188 C258,208 242,214 222,212 C208,211 198,206 196,198 C194,193 197,190 194,187 C189,184 188,180 194,175 C197,171 197,162 200,154 C205,145 215,142 226,142 Z" fill="#f3cbb0"/>
+                        <ellipse id="cheek-blush" cx="218" cy="186" rx="12" ry="8" fill="#f43f5e" opacity="0"/>
+
+                        <!-- Occhio chiuso (sonno) -->
+                        <path id="eye-sleeping" d="M201,171 Q208,176 215,171" stroke="#334155" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+
+                        <!-- Occhio aperto sorpreso (al 5° schiaffo) -->
+                        <g id="eye-awake" style="display: none;">
+                            <circle cx="208" cy="170" r="5" fill="#ffffff"/>
+                            <circle cx="206" cy="170" r="2.6" fill="#0f172a"/>
+                            <path d="M201,161 Q208,157 215,161" stroke="#4a2e19" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Occhiali quasi tondi visti di profilo -->
+                        <g stroke="#1e293b" stroke-width="2.3" fill="rgba(186, 230, 253, 0.24)">
+                            <rect x="196" y="161" width="22" height="19" rx="8.5"/>
+                            <line x1="218" y1="169" x2="237" y2="167" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Bocca sonno / sorpresa -->
+                        <path id="mouth-sleeping" d="M196,196 Q202,198 206,196" stroke="#9f5866" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <ellipse id="mouth-awake" cx="201" cy="197" rx="4.5" ry="5.5" fill="#e11d48" style="display: none;"/>
+
+                        <!-- Capelli castani mossi sulla fronte leggermente smezzati -->
+                        <path d="M226,136 C252,135 270,152 269,179 C268,195 258,205 246,204 C248,192 246,181 241,175 C238,181 233,183 231,176 C228,167 221,161 212,162 C204,163 196,167 192,163 C194,154 202,148 210,147 C205,146 199,149 196,153 C201,141 213,136 226,136 Z" fill="#4a2e19"/>
+                        <path d="M214,142 Q203,149 195,161 Q204,158 212,155 Q219,153 224,146 Z" fill="#5c3a21"/>
+                        <path d="M222,143 Q231,152 234,167 Q227,162 220,154 Z" fill="#3b2312"/>
+                    </g>
+
+                    <!-- Corpo sotto le coperte blu notte -->
+                    <path d="M36,214 Q115,184 214,196 Q226,210 220,236 L36,236 Z" fill="url(#blanketGrad)" stroke="#38bdf8" stroke-width="1.8"/>
+                    <path d="M196,195 Q212,195 218,202 Q222,218 214,236 L192,236 Q198,214 196,195 Z" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.5"/>
+                    <path d="M54,220 Q92,208 130,220 T184,220" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+                </svg>
+            </div>
+
+            <p class="tap-hint">Tocca Samuele 5 volte per dargli una svegliata!</p>
         </section>
 
         <!-- ================================================= -->
-        <!-- SCREEN 2: MINI-GIOCO SCALATA                      -->
+        <!-- SCHERMATA 2: ORARIO SABATO & CURIOSITÀ VILLA ADRIANA -->
         <!-- ================================================= -->
         <section id="screen-2" class="screen">
-            <div class="game-top-bar">
-                <p class="game-title">Aiuta il 🐭 topo impacciato a scalare la montagna</p>
-                <span id="step-counter" class="step-counter">0 / 5</span>
-            </div>
-
-            <div id="game-arena">
-                <!-- Sfondo illustrato tramonto, montagna, onde oceano e sentiero -->
-                <svg class="arena-bg-svg" viewBox="0 0 360 285" preserveAspectRatio="none">
-                    <!-- Sole tramonto morbido -->
-                    <circle cx="72" cy="58" r="24" fill="#fffaf5" opacity="0.8"/>
-                    <!-- Nuvole -->
-                    <ellipse cx="145" cy="46" rx="26" ry="11" fill="#ffffff" opacity="0.72"/>
-                    <ellipse cx="166" cy="48" rx="20" ry="9" fill="#ffffff" opacity="0.72"/>
-                    <!-- Montagna sullo sfondo -->
-                    <polygon points="0,285 0,195 95,125 185,188 265,112 360,178 360,285" fill="#e0f2fe" opacity="0.88"/>
-                    <!-- Montagna principale -->
-                    <polygon points="0,285 0,222 120,162 205,202 315,52 360,115 360,285" fill="#f9a8d4" opacity="0.9"/>
-                    <!-- Neve sulla cima -->
-                    <polygon points="315,52 290,85 304,80 315,91 327,79 340,83" fill="#ffffff"/>
-                    <!-- Brezza / onde blu alla base -->
-                    <path d="M0,285 L0,248 Q60,236 120,248 T240,248 T360,248 L360,285 Z" fill="#38bdf8" opacity="0.78"/>
-                    <path d="M0,285 L0,260 Q60,250 120,260 T240,260 T360,260 L360,285 Z" fill="#1d70b8" opacity="0.65"/>
-                    <!-- Sentiero tratteggiato con 5 tappe verso la vetta -->
-                    <path d="M 38 246 Q 125 218, 175 172 T 308 62" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 7"/>
-                </svg>
-
-                <!-- Bandierina in cima -->
-                <div class="peak-flag" aria-hidden="true">🚩</div>
-
-                <!-- Topolino impacciato -->
-                <div id="mouse-sprite" style="left: 7%; bottom: 8%;">🐭</div>
-
-                <!-- Bersaglio singolo cliccabile -->
-                <button type="button" id="spawn-target" aria-label="Bersaglio" onclick="tapTarget(event)">🤓</button>
-            </div>
-        </section>
-
-        <!-- ================================================= -->
-        <!-- SCREEN 3: SCELTA USCITA & FEEDBACK                -->
-        <!-- ================================================= -->
-        <section id="screen-3" class="screen">
-            <!-- Step 1: Giorno -->
-            <div class="form-section">
-                <h2 class="form-label">Quando ci vediamo?</h2>
-                <div class="days-row">
-                    <button type="button" class="day-pill" onclick="selectDay(this, 'Venerdì')">Venerdì</button>
-                    <button type="button" class="day-pill" onclick="selectDay(this, 'Lunedì')">Lunedì</button>
-                    <button type="button" class="day-pill" onclick="selectDay(this, 'Domenica')">Domenica</button>
-                </div>
-            </div>
-
-            <!-- Step 2: Attività (scelta multipla) -->
-            <div class="form-section">
-                <h2 class="form-label">Cosa facciamo?</h2>
-                <div class="activities-col">
-                    <button type="button" class="activity-item" onclick="toggleActivity(this, 'Jazz bar 🎷')">
-                        <span>Jazz bar 🎷</span>
-                        <span class="check-circle">✓</span>
-                    </button>
-                    <button type="button" class="activity-item" onclick="toggleActivity(this, 'Muretto di Vittorio Emanuele 🧱')">
-                        <span>Muretto di Vittorio Emanuele 🧱</span>
-                        <span class="check-circle">✓</span>
-                    </button>
-                    <button type="button" class="activity-item" onclick="toggleActivity(this, 'Pattinaggio su ghiaccio ⛸️')">
-                        <span>Pattinaggio su ghiaccio ⛸️</span>
-                        <span class="check-circle">✓</span>
-                    </button>
-                    <button type="button" class="activity-item" onclick="toggleActivity(this, 'Orto botanico 🌿')">
-                        <span>Orto botanico 🌿</span>
-                        <span class="check-circle">✓</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Step 3: Feedback Slider -->
-            <div class="form-section">
-                <h2 class="form-label">Lascia un feedback per sapere come migliorare</h2>
-                <div class="slider-card">
-                    <div id="slider-status" class="slider-status">8 / 10 🧜‍♀️🐭</div>
-                    <input type="range" id="feedback-range" min="1" max="10" value="8" oninput="updateFeedback(this.value)">
-                    <div class="slider-legend">
-                        <span>1 🐴</span>
-                        <span>5 🤓</span>
-                        <span>10 🧜‍♀️🐭</span>
+            <!-- Selezione orario sabato -->
+            <div class="section-block">
+                <h2 class="section-title">Dimmi a che ora arriverai sabato!</h2>
+                <div class="time-card">
+                    <div class="time-input-row">
+                        <label for="arrivalTime" class="time-label">Scegli l'ora libera:</label>
+                        <input type="time" id="arrivalTime" class="time-input">
                     </div>
                 </div>
             </div>
 
-            <p id="validation-alert" class="validation-alert">Scegli un giorno e almeno un'attività per continuare 🐚</p>
+            <!-- 4 curiosità su Villa Adriana -->
+            <div class="section-block">
+                <h2 class="section-title">4 curiosità su Villa Adriana 🏛️</h2>
+                <div class="facts-list">
+                    <article class="fact-card">
+                        <p class="fact-desc">é il luogo ideale per parlare solamente e scoprire le bellezze del territorio tiburtino!!!</p>
+                    </article>
 
-            <div class="action-stack">
-                <button type="button" class="btn-wa" onclick="sendWhatsApp()">Invia su WhatsApp 💬</button>
-                <button type="button" id="btn-copy" class="btn-copy-fallback" onclick="copyResponses()">Copia risposte 📋</button>
+                    <article class="fact-card">
+                        <p class="fact-desc">L'imperatore Adriano era un grande appassionato di fleabag nel teatro della villa la metteva sempre in scena</p>
+                    </article>
+
+                    <article class="fact-card">
+                        <p class="fact-desc">si trova vicino casa di Samuele!</p>
+                    </article>
+
+                    <article class="fact-card">
+                        <p class="fact-desc">Adriano si era fatto costruire dei tunnel sotterranei per non essere disturbato mentre girava per la villa troppo me</p>
+                    </article>
+                </div>
             </div>
 
-            <div id="summary-preview" class="summary-preview"></div>
+            <p id="error-text" class="error-text">Inserisci prima a che ora arriverai sabato 😊</p>
+
+            <div class="submit-stack">
+                <button type="button" id="btn-wa" class="btn-whatsapp">Invia su WhatsApp 💬</button>
+                <button type="button" id="btn-copy" class="btn-copy">Copia risposta 📋</button>
+                <button type="button" id="btn-back" class="btn-back">Torna a svegliare Samuele 😴</button>
+            </div>
+
+            <div id="summary-box" class="summary-box"></div>
         </section>
     </main>
+
+    <!-- Toast conferma copia -->
+    <div id="toast" class="toast">Risposta copiata negli appunti! ✅</div>
 
     <script>
         // Inserisci qui il tuo numero con prefisso internazionale senza '+' (es. "393331234567")
         const PHONE_NUMBER = "";
 
-        // Stato Screen 1
-        let noTapCount = 0;
+        // Stato Mini-gioco
+        let slaps = 0;
+        const totalSlaps = 5;
+        let wokeUp = false;
+        let lastTapTime = 0;
+        const slapWords = ["SLAP!", "BASTA STUDIARE!!!", "SVEGLIA!", "PAAAM!", "CI SEI?!"];
 
-        // Stato Screen 2 (Mini-gioco)
-        let currentStep = 0;
-        const maxSteps = 5;
-        let currentSpawnType = "nerd";
-        let spawnTimer = null;
-        let hideTimer = null;
-        let isGameCompleted = false;
-        let targetLocked = false;
+        // Helper anti-doppio trigger per pointerdown + click
+        function bindTap(element, handler) {
+            let pointerHandled = false;
+            element.addEventListener("pointerdown", function (e) {
+                if (e.pointerType === "mouse" && e.button !== 0) return;
+                pointerHandled = true;
+                handler(e);
+            });
+            element.addEventListener("click", function (e) {
+                if (pointerHandled) {
+                    pointerHandled = false;
+                    return;
+                }
+                handler(e);
+            });
+        }
 
-        // Coordinate lungo il sentiero (6 posizioni da 0 a 5)
-        const waypoints = [
-            { left: "7%", bottom: "8%" },
-            { left: "22%", bottom: "19%" },
-            { left: "38%", bottom: "32%" },
-            { left: "53%", bottom: "46%" },
-            { left: "67%", bottom: "60%" },
-            { left: "78%", bottom: "72%" }
-        ];
-
-        // Stato Screen 3 (Invito)
-        let chosenDay = "";
-        let chosenActivities = [];
-        let chosenFeedback = 8;
-
-        // Navigazione tra schermate
-        function showScreen(screenId) {
+        function switchScreen(id) {
             const screens = document.querySelectorAll(".screen");
             for (let i = 0; i < screens.length; i++) {
                 screens[i].classList.remove("active");
             }
-            const target = document.getElementById(screenId);
-            if (target) {
-                target.classList.add("active");
-            }
+            document.getElementById(id).classList.add("active");
         }
 
-        // Logica pulsante giocoso "No!"
-        function handleNoClick() {
-            const noBtn = document.getElementById("btn-no");
-            noTapCount++;
-
-            if (noTapCount === 1) {
-                noBtn.textContent = "DAVVVERO!";
-                noBtn.classList.add("stage-davvero");
-            } else if (noTapCount === 2) {
-                noBtn.textContent = "Per rifiutare clicca sopra 👆";
-                noBtn.classList.remove("stage-davvero");
-                noBtn.classList.add("stage-pointer");
-            } else {
-                noBtn.classList.remove("bounce-up");
-                void noBtn.offsetWidth;
-                noBtn.classList.add("bounce-up");
-            }
+        function updateCounterUI() {
+            document.getElementById("slap-counter").textContent = slaps + " / " + totalSlaps;
+            const pct = Math.min(100, (slaps / totalSlaps) * 100);
+            document.getElementById("slap-progress").style.width = pct + "%";
         }
 
-        // Avvio mini-gioco
-        function startGame() {
-            currentStep = 0;
-            isGameCompleted = false;
-            updateMousePosition();
-            showScreen("screen-2");
-            spawnNextTarget();
-        }
+        // Gestione schiaffi a Samuele
+        function handleSlap(event) {
+            if (wokeUp) return;
 
-        function updateMousePosition() {
-            const mouseEl = document.getElementById("mouse-sprite");
-            const counterEl = document.getElementById("step-counter");
-            const coord = waypoints[currentStep] || waypoints[0];
-            mouseEl.style.left = coord.left;
-            mouseEl.style.bottom = coord.bottom;
-            counterEl.textContent = currentStep + " / " + maxSteps;
-        }
+            const now = Date.now();
+            if (now - lastTapTime < 90) return;
+            lastTapTime = now;
 
-        function spawnNextTarget() {
-            if (isGameCompleted) return;
-            clearTimeout(spawnTimer);
-            clearTimeout(hideTimer);
+            slaps++;
+            if (slaps > totalSlaps) slaps = totalSlaps;
+            updateCounterUI();
 
-            const arenaEl = document.getElementById("game-arena");
-            const targetEl = document.getElementById("spawn-target");
-
-            // ~65% 🤓 (sale), ~35% 🐴 (scende)
-            const isHorse = Math.random() < 0.35;
-            currentSpawnType = isHorse ? "horse" : "nerd";
-            targetEl.textContent = isHorse ? "🐴" : "🤓";
-
-            const arenaW = arenaEl.clientWidth || 320;
-            const arenaH = arenaEl.clientHeight || 285;
-            const size = 60;
-            const margin = 16;
-
-            const randomX = Math.floor(margin + Math.random() * Math.max(40, arenaW - size - margin * 2));
-            const randomY = Math.floor(margin + 22 + Math.random() * Math.max(40, arenaH - size - margin * 2 - 22));
-
-            targetEl.style.left = randomX + "px";
-            targetEl.style.top = randomY + "px";
-            targetLocked = false;
-
-            targetEl.classList.remove("visible");
-            void targetEl.offsetWidth;
-            targetEl.classList.add("visible");
-
-            // Scompare dopo ~1.1s e riappare altrove
-            hideTimer = setTimeout(function () {
-                targetEl.classList.remove("visible");
-                spawnTimer = setTimeout(spawnNextTarget, 220);
-            }, 1100);
-        }
-
-        function createPopupToast(x, y, text, className) {
-            const arenaEl = document.getElementById("game-arena");
-            const toast = document.createElement("div");
-            toast.className = "popup-toast " + className;
-            toast.textContent = text;
-
-            const arenaW = arenaEl.clientWidth || 320;
-            const safeX = Math.min(Math.max(x, 48), arenaW - 48);
-            const safeY = Math.max(y - 10, 26);
-
-            toast.style.left = safeX + "px";
-            toast.style.top = safeY + "px";
-            arenaEl.appendChild(toast);
-
-            setTimeout(function () {
-                if (toast.parentNode) {
-                    toast.parentNode.removeChild(toast);
-                }
-            }, 860);
-        }
-
-        function tapTarget(event) {
-            if (isGameCompleted || targetLocked) return;
-            targetLocked = true;
-            clearTimeout(hideTimer);
-            clearTimeout(spawnTimer);
-
-            const arenaEl = document.getElementById("game-arena");
-            const targetEl = document.getElementById("spawn-target");
-            const rect = arenaEl.getBoundingClientRect();
-
-            const tapX = (event && typeof event.clientX === "number" && event.clientX > 0)
+            const arena = document.getElementById("sleep-arena");
+            const rect = arena.getBoundingClientRect();
+            const x = (event && typeof event.clientX === "number")
                 ? (event.clientX - rect.left)
-                : (targetEl.offsetLeft + 30);
-            const tapY = (event && typeof event.clientY === "number" && event.clientY > 0)
+                : (rect.width * 0.6);
+            const y = (event && typeof event.clientY === "number")
                 ? (event.clientY - rect.top)
-                : (targetEl.offsetTop + 30);
+                : (rect.height * 0.6);
 
-            targetEl.classList.remove("visible");
+            // Animazione shake della scena
+            arena.classList.remove("shake-hit");
+            void arena.offsetWidth;
+            arena.classList.add("shake-hit");
 
-            if (currentSpawnType === "horse") {
-                currentStep = Math.max(0, currentStep - 1);
-                arenaEl.classList.remove("shake-active");
-                void arenaEl.offsetWidth;
-                arenaEl.classList.add("shake-active");
-                createPopupToast(tapX, tapY, "caballo!", "toast-caballo");
-            } else {
-                currentStep = Math.min(maxSteps, currentStep + 1);
-                createPopupToast(tapX, tapY, "+1 🐚", "toast-up");
-            }
+            // Rossore progressivo guancia
+            const blushOpacity = Math.min(0.88, slaps * 0.18);
+            document.getElementById("cheek-blush").setAttribute("opacity", String(blushOpacity));
 
-            updateMousePosition();
+            // Effetto impatto 💥
+            const boom = document.createElement("div");
+            boom.className = "slap-boom";
+            boom.textContent = "💥";
+            boom.style.left = x + "px";
+            boom.style.top = y + "px";
+            arena.appendChild(boom);
+            setTimeout(function () {
+                if (boom.parentNode) boom.parentNode.removeChild(boom);
+            }, 460);
 
-            if (currentStep >= maxSteps) {
-                triggerVictory();
-            } else {
-                spawnTimer = setTimeout(spawnNextTarget, 220);
+            // Mano animata 👋
+            const hand = document.createElement("div");
+            hand.className = "slap-hand";
+            hand.textContent = "👋";
+            hand.style.left = x + "px";
+            hand.style.top = y + "px";
+            arena.appendChild(hand);
+            setTimeout(function () {
+                if (hand.parentNode) hand.parentNode.removeChild(hand);
+            }, 430);
+
+            // Scritta comica popup
+            const label = document.createElement("div");
+            label.className = "slap-label";
+            label.textContent = slapWords[slaps - 1] || "SLAP!";
+            const safeX = Math.min(Math.max(x, 54), (arena.clientWidth || 320) - 54);
+            const safeY = Math.max(y - 18, 30);
+            label.style.left = safeX + "px";
+            label.style.top = safeY + "px";
+            arena.appendChild(label);
+            setTimeout(function () {
+                if (label.parentNode) label.parentNode.removeChild(label);
+            }, 820);
+
+            if (slaps >= totalSlaps) {
+                wakeUpSamuele();
             }
         }
 
-        function triggerVictory() {
-            isGameCompleted = true;
-            clearTimeout(spawnTimer);
-            clearTimeout(hideTimer);
+        function wakeUpSamuele() {
+            wokeUp = true;
 
-            const arenaEl = document.getElementById("game-arena");
-            const targetEl = document.getElementById("spawn-target");
-            targetEl.classList.remove("visible");
+            // Samuele apre l'occhio sorpreso, spariscono sogno e Zzz
+            document.getElementById("eye-sleeping").style.display = "none";
+            document.getElementById("mouth-sleeping").style.display = "none";
+            document.getElementById("eye-awake").style.display = "block";
+            document.getElementById("mouth-awake").style.display = "block";
+            document.getElementById("dream-cloud").style.display = "none";
+            document.getElementById("zzz-group").style.display = "none";
 
-            const bubbleColors = ["#38bdf8", "#1d70b8", "#f43f5e", "#ffcad4", "#fde047"];
-            for (let i = 0; i < 32; i++) {
-                const dot = document.createElement("div");
-                dot.className = "confetti-bubble";
-                dot.style.left = (Math.random() * 100) + "%";
-                dot.style.backgroundColor = bubbleColors[i % bubbleColors.length];
-                dot.style.animationDelay = (Math.random() * 0.3) + "s";
-                arenaEl.appendChild(dot);
-
+            // Coriandoli stellati
+            const arena = document.getElementById("sleep-arena");
+            const starIcons = ["⭐", "✨", "🌟", "💫"];
+            for (let i = 0; i < 28; i++) {
+                const star = document.createElement("div");
+                star.className = "confetti";
+                star.textContent = starIcons[i % starIcons.length];
+                star.style.left = (Math.random() * 94) + "%";
+                star.style.animationDelay = (Math.random() * 0.25) + "s";
+                arena.appendChild(star);
                 setTimeout(function () {
-                    if (dot.parentNode) {
-                        dot.parentNode.removeChild(dot);
-                    }
+                    if (star.parentNode) star.parentNode.removeChild(star);
                 }, 1450);
             }
 
             setTimeout(function () {
-                showScreen("screen-3");
-            }, 950);
+                switchScreen("screen-2");
+            }, 1100);
         }
 
-        // Selezione giorno (singola)
-        function selectDay(btnEl, dayName) {
-            const pills = document.querySelectorAll(".day-pill");
-            for (let i = 0; i < pills.length; i++) {
-                pills[i].classList.remove("selected");
-            }
-            btnEl.classList.add("selected");
-            chosenDay = dayName;
-            hideValidationError();
+        function resetSamueleGame() {
+            slaps = 0;
+            wokeUp = false;
+            updateCounterUI();
+            document.getElementById("cheek-blush").setAttribute("opacity", "0");
+            document.getElementById("eye-sleeping").style.display = "block";
+            document.getElementById("mouth-sleeping").style.display = "block";
+            document.getElementById("eye-awake").style.display = "none";
+            document.getElementById("mouth-awake").style.display = "none";
+            document.getElementById("dream-cloud").style.display = "block";
+            document.getElementById("zzz-group").style.display = "block";
+            switchScreen("screen-1");
         }
 
-        // Selezione attività (multipla)
-        function toggleActivity(cardEl, activityName) {
-            const index = chosenActivities.indexOf(activityName);
-            if (index > -1) {
-                chosenActivities.splice(index, 1);
-                cardEl.classList.remove("selected");
-            } else {
-                chosenActivities.push(activityName);
-                cardEl.classList.add("selected");
-            }
-            hideValidationError();
-        }
+        // Collegamento arena mini-gioco
+        bindTap(document.getElementById("sleep-arena"), handleSlap);
 
-        // Aggiornamento slider feedback
-        function getFeedbackEmoji(score) {
-            const num = parseInt(score, 10);
-            if (num <= 3) return "🐴";
-            if (num <= 7) return "🤓";
-            return "🧜‍♀️🐭";
-        }
+        // Gestione selettore orario libero
+        const timeInput = document.getElementById("arrivalTime");
 
-        function updateFeedback(val) {
-            chosenFeedback = parseInt(val, 10);
-            const emoji = getFeedbackEmoji(chosenFeedback);
-            document.getElementById("slider-status").textContent = chosenFeedback + " / 10 " + emoji;
-        }
+        timeInput.addEventListener("input", function () {
+            document.getElementById("error-text").style.display = "none";
+        });
 
-        function hideValidationError() {
-            document.getElementById("validation-alert").style.display = "none";
-        }
-
-        function validateSelections() {
-            if (!chosenDay || chosenActivities.length === 0) {
-                document.getElementById("validation-alert").style.display = "block";
+        function checkTime() {
+            if (!timeInput.value) {
+                document.getElementById("error-text").style.display = "block";
+                timeInput.focus();
                 return false;
             }
-            hideValidationError();
+            document.getElementById("error-text").style.display = "none";
             return true;
         }
 
-        function formatSummaryMessage() {
-            const emoji = getFeedbackEmoji(chosenFeedback);
+        function buildMessage() {
             return (
-                "Ciao! Ho completato l'invito 🐚🧜‍♀️\n" +
-                "• Giorno: " + chosenDay + "\n" +
-                "• Cosa facciamo: " + chosenActivities.join(", ") + "\n" +
-                "• Feedback: " + chosenFeedback + "/10 " + emoji
+                "Ciao! Ho svegliato Samuele 👋\n" +
+                "• Sabato arrivo alle: " + timeInput.value + " 🏛️"
             );
         }
 
-        function showSummaryBox(text) {
-            const box = document.getElementById("summary-preview");
+        function revealSummary(text) {
+            const box = document.getElementById("summary-box");
             box.textContent = text;
             box.style.display = "block";
         }
 
-        // Invio su WhatsApp
-        function sendWhatsApp() {
-            if (!validateSelections()) return;
-
-            const message = formatSummaryMessage();
-            showSummaryBox(message);
-
-            const cleanPhone = PHONE_NUMBER.replace(/\D/g, "");
-            const url = "https://wa.me/" + cleanPhone + "?text=" + encodeURIComponent(message);
-            window.open(url, "_blank");
+        function showToast(text) {
+            const toast = document.getElementById("toast");
+            toast.textContent = text;
+            toast.classList.add("show");
+            setTimeout(function () {
+                toast.classList.remove("show");
+            }, 2200);
         }
 
-        // Copia risposte fallback
-        function copyResponses() {
-            if (!validateSelections()) return;
+        // Invio su WhatsApp
+        bindTap(document.getElementById("btn-wa"), function () {
+            if (!checkTime()) return;
+            const msg = buildMessage();
+            revealSummary(msg);
+            const cleanPhone = PHONE_NUMBER.replace(/\D/g, "");
+            const waUrl = "https://wa.me/" + cleanPhone + "?text=" + encodeURIComponent(msg);
+            window.open(waUrl, "_blank");
+        });
 
-            const message = formatSummaryMessage();
-            showSummaryBox(message);
+        // Copia risposta negli appunti
+        bindTap(document.getElementById("btn-copy"), function () {
+            if (!checkTime()) return;
+            const msg = buildMessage();
+            revealSummary(msg);
 
-            const copyBtn = document.getElementById("btn-copy");
-            const textarea = document.createElement("textarea");
-            textarea.value = message;
-            textarea.style.position = "fixed";
-            textarea.style.opacity = "0";
-            document.body.appendChild(textarea);
-            textarea.focus();
-            textarea.select();
+            const temp = document.createElement("textarea");
+            temp.value = msg;
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.focus();
+            temp.select();
 
             try {
                 document.execCommand("copy");
-                copyBtn.textContent = "Risposte copiate! ✅";
-                setTimeout(function () {
-                    copyBtn.textContent = "Copia risposte 📋";
-                }, 2200);
-            } catch (e) {
-                copyBtn.textContent = "Seleziona il testo qui sotto";
+                showToast("Risposta copiata negli appunti! ✅");
+            } catch (err) {
+                showToast("Seleziona il testo qui sotto 📋");
             }
 
-            document.body.removeChild(textarea);
-        }
+            document.body.removeChild(temp);
+        });
+
+        // Torna a svegliare Samuele
+        bindTap(document.getElementById("btn-back"), function () {
+            resetSamueleGame();
+        });
     </script>
 </body>
 </html>
+```
