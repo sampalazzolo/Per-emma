@@ -3,208 +3,180 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Per Emma!</title>
+    <title>Raggio di sole!</title>
     <style>
-        /* Palette notturna blu profondo con accenti azzurro luna */
+        /* Palette editoriale calda e vissuta (stile fanzine) */
         :root {
-            --night-top: #070d1f;
-            --night-mid: #0f1c3f;
-            --night-bot: #162955;
-            --card-bg: rgba(13, 24, 54, 0.88);
-            --card-border: rgba(125, 211, 252, 0.36);
-            --moon-glow: #fde68a;
-            --sky-accent: #38bdf8;
-            --sky-light: #bae6fd;
-            --text-main: #f1f5f9;
-            --text-muted: #94a3b8;
+            --paper: #FBF6EE;
+            --paper-alt: #F3EAD9;
+            --cream: #FFFDF8;
+            --ink: #14110F;
+            --ink-soft: #4A4038;
+            --bordeaux: #7F1D1D;
+            --mustard: #D97706;
+            --sage: #3F6212;
+            --terracotta: #C2410C;
         }
 
-        * {
+        /* Protezione contro forzature dark mode dei browser */
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             -webkit-tap-highlight-color: transparent;
-            color-scheme: dark;
+            color-scheme: light;
             forced-color-adjust: none;
         }
 
         html, body {
-            color-scheme: dark;
+            color-scheme: light;
             forced-color-adjust: none;
+            background-color: var(--paper);
+            color: var(--ink);
+            min-height: 100vh;
+            min-height: 100dvh;
         }
 
         body {
-            font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background: linear-gradient(160deg, var(--night-top) 0%, var(--night-mid) 52%, var(--night-bot) 100%);
-            color: var(--text-main);
-            min-height: 100vh;
-            min-height: 100dvh;
+            font-family: Georgia, "Times New Roman", serif;
+            /* Texture a puntini sottili su carta avorio */
+            background-image: radial-gradient(rgba(20, 17, 15, 0.14) 1px, transparent 1px);
+            background-size: 18px 18px;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 16px;
+            padding: 20px 16px;
             overflow-x: hidden;
-            position: relative;
         }
 
-        /* Cielo stellato sullo sfondo */
-        .night-sky {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            overflow: hidden;
-            z-index: 0;
-        }
-
-        .star {
-            position: absolute;
-            background: #ffffff;
-            border-radius: 50%;
-            box-shadow: 0 0 8px rgba(186, 230, 253, 0.9);
-            animation: twinkle 3.2s ease-in-out infinite;
-        }
-
-        .s1 { width: 3px; height: 3px; top: 7%; left: 10%; }
-        .s2 { width: 4px; height: 4px; top: 13%; right: 14%; animation-delay: 0.7s; }
-        .s3 { width: 2.5px; height: 2.5px; top: 24%; left: 7%; animation-delay: 1.4s; }
-        .s4 { width: 3.5px; height: 3.5px; top: 36%; right: 8%; animation-delay: 2.1s; }
-        .s5 { width: 3px; height: 3px; bottom: 22%; left: 11%; animation-delay: 0.4s; }
-        .s6 { width: 4px; height: 4px; bottom: 13%; right: 12%; animation-delay: 1.8s; }
-        .s7 { width: 2.5px; height: 2.5px; top: 5%; left: 50%; animation-delay: 1.1s; }
-        .s8 { width: 3px; height: 3px; bottom: 7%; left: 45%; animation-delay: 2.5s; }
-        .s9 { width: 2.5px; height: 2.5px; top: 52%; left: 4%; animation-delay: 1.6s; }
-        .s10 { width: 3px; height: 3px; top: 62%; right: 5%; animation-delay: 0.9s; }
-
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.25; transform: scale(0.85); }
-            50% { opacity: 1; transform: scale(1.25); }
-        }
-
-        /* Card centrale vetro notturno */
-        .card {
-            position: relative;
-            z-index: 10;
+        /* Pagina principale senza riquadro, bordo o ombra esterna */
+        .zine-page {
             width: 100%;
-            max-width: 420px;
-            background: var(--card-bg);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1.5px solid var(--card-border);
-            border-radius: 28px;
-            padding: 20px 18px;
-            box-shadow: 0 24px 48px -12px rgba(2, 6, 23, 0.85), 0 0 30px rgba(56, 189, 248, 0.16);
-        }
-
-        /* Header condiviso notturno */
-        .header-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 10px;
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(56, 189, 248, 0.14);
-            border: 1px solid rgba(125, 211, 252, 0.36);
-            color: var(--sky-light);
-            font-weight: 800;
-            font-size: 13px;
-            padding: 5px 13px;
-            border-radius: 999px;
-        }
-
-        .night-tag {
-            display: inline-flex;
-            align-items: center;
-            font-size: 17px;
-            opacity: 0.92;
-        }
-
-        .wave-divider {
-            width: 100%;
-            height: 12px;
-            display: block;
-            margin-bottom: 14px;
+            max-width: 430px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 8px 4px 20px;
         }
 
         /* Gestione schermate */
         .screen {
             display: none;
-            animation: fadeIn 0.32s ease-out forwards;
+            animation: fadeUp 0.35s ease-out forwards;
         }
 
         .screen.active {
             display: block;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ================= SCHERMATA 1: MINI-GIOCO ================= */
-        .game-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 10px;
+        /* Tipografia editoriale stile Sex and the City */
+        .headline {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(26px, 7vw, 33px);
+            font-weight: 400;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            margin-bottom: 8px;
         }
 
-        .game-heading {
-            font-size: 14.5px;
-            font-weight: 800;
-            line-height: 1.3;
-            color: #f8fafc;
+        .headline em {
+            font-style: normal;
+            color: var(--ink);
         }
 
-        .counter-pill {
-            flex-shrink: 0;
-            background: rgba(56, 189, 248, 0.18);
-            border: 1.5px solid var(--sky-accent);
-            color: var(--sky-light);
-            font-weight: 800;
+        .lead {
+            font-family: "Courier New", Courier, monospace;
             font-size: 13px;
-            padding: 5px 12px;
-            border-radius: 999px;
-            box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--ink-soft);
+            margin-bottom: 18px;
         }
 
-        /* Barra di progresso schiaffetti */
-        .progress-track {
-            width: 100%;
-            height: 8px;
-            background: rgba(7, 13, 31, 0.8);
-            border: 1px solid rgba(125, 211, 252, 0.28);
-            border-radius: 999px;
-            overflow: hidden;
-            margin-bottom: 12px;
-        }
-
-        .progress-fill {
-            width: 0%;
-            height: 100%;
-            background: linear-gradient(90deg, #38bdf8 0%, #fde68a 100%);
-            border-radius: 999px;
-            transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
-        }
-
-        #sleep-arena {
+        /* ================= SCHERMATA 1: DRAG & PULL ================= */
+        .stage-wrap {
             position: relative;
             width: 100%;
-            height: 295px;
-            border-radius: 22px;
-            overflow: hidden;
-            border: 1.5px solid rgba(125, 211, 252, 0.35);
-            background: linear-gradient(180deg, #09132e 0%, #102048 65%, #162b5c 100%);
-            box-shadow: inset 0 0 24px rgba(2, 6, 23, 0.75);
-            cursor: pointer;
+        }
+
+        /* Arena di gioco senza riquadro, bordo o ombra esterna */
+        .drag-arena {
+            position: relative;
+            width: 100%;
+            height: 215px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            overflow: visible;
             user-select: none;
-            touch-action: manipulation;
+            touch-action: pan-y;
+        }
+
+        /* Linea pavimento tratteggiata a inchiostro */
+        .floor-line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 34px;
+            height: 2px;
+            background: repeating-linear-gradient(
+                to right,
+                var(--ink) 0px,
+                var(--ink) 8px,
+                transparent 8px,
+                transparent 14px
+            );
+            opacity: 0.45;
+            pointer-events: none;
+        }
+
+        /* Zona libri sulla sinistra */
+        .books-zone {
+            position: absolute;
+            left: 0;
+            bottom: 36px;
+            width: 92px;
+            height: 112px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Elastico che trattiene Samuele ai libri */
+        .tether-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Samuele trascinabile */
+        #samuele-actor {
+            position: absolute;
+            left: 62px;
+            bottom: 24px;
+            width: 112px;
+            height: 142px;
+            cursor: grab;
+            z-index: 5;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            will-change: transform;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #samuele-actor.dragging {
+            cursor: grabbing;
+            transition: none;
         }
 
         #samuele-svg {
@@ -214,512 +186,697 @@
             pointer-events: none;
         }
 
-        .tap-hint {
-            text-align: center;
-            font-size: 12px;
+        /* Tremolio leggero quando si tira forte */
+        .straining #samuele-svg {
+            animation: microShake 0.14s linear infinite;
+        }
+
+        @keyframes microShake {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(-1.5px, 1px); }
+            50% { transform: translate(1.5px, -1px); }
+            75% { transform: translate(-1px, -1px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        /* Fumetti ironici ai lati */
+        .comic-bubble {
+            position: absolute;
+            z-index: 20;
+            pointer-events: none;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 11px;
             font-weight: 700;
-            color: var(--text-muted);
-            margin-top: 10px;
+            text-transform: uppercase;
+            color: var(--ink);
+            background: var(--cream);
+            border: 1.5px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            padding: 5px 9px;
+            white-space: nowrap;
+            opacity: 0;
+            animation: bubblePop 1.05s ease-out forwards;
         }
 
-        /* Animazione Zzz */
-        .zzz-float {
-            animation: zzzRise 2.4s ease-in-out infinite;
-        }
-        .zzz-2 { animation-delay: 0.8s; }
-        .zzz-3 { animation-delay: 1.6s; }
-
-        @keyframes zzzRise {
-            0%, 100% { transform: translateY(0); opacity: 0.4; }
-            50% { transform: translateY(-7px); opacity: 1; }
+        .comic-bubble.bordeaux {
+            color: var(--bordeaux);
+            border-color: var(--bordeaux);
+            box-shadow: 2px 2px 0 var(--bordeaux);
         }
 
-        /* Shake al colpo */
-        @keyframes hitShake {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            20% { transform: translate(-8px, 2px) rotate(-1.4deg); }
-            40% { transform: translate(8px, -2px) rotate(1.4deg); }
-            60% { transform: translate(-5px, 1px) rotate(-0.9deg); }
-            80% { transform: translate(5px, -1px) rotate(0.9deg); }
+        .comic-bubble.sage {
+            color: var(--sage);
+            border-color: var(--sage);
+            box-shadow: 2px 2px 0 var(--sage);
         }
 
-        .shake-hit {
-            animation: hitShake 0.32s ease-in-out;
+        @keyframes bubblePop {
+            0% { opacity: 0; transform: translateY(6px) scale(0.85) rotate(var(--rot, -2deg)); }
+            18% { opacity: 1; transform: translateY(0) scale(1.04) rotate(var(--rot, -2deg)); }
+            80% { opacity: 1; transform: translateY(-6px) scale(1) rotate(var(--rot, -2deg)); }
+            100% { opacity: 0; transform: translateY(-16px) scale(0.95) rotate(var(--rot, -2deg)); }
         }
 
-        /* Mano animata dello schiaffo */
-        .slap-hand {
+        /* Barra di progresso essenziale */
+        .pull-meter {
+            width: 100%;
+            height: 6px;
+            background: var(--paper-alt);
+            border: 1.5px solid var(--ink);
+            margin: 6px 0 10px;
+            overflow: hidden;
+        }
+
+        .pull-meter-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--terracotta) 0%, var(--mustard) 55%, var(--sage) 100%);
+            transition: width 0.08s linear;
+        }
+
+        .drag-hint {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--ink-soft);
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* Coriandoli fanzine alla vittoria */
+        .burst-dot {
             position: absolute;
-            font-size: 38px;
-            line-height: 1;
-            z-index: 25;
-            pointer-events: none;
-            transform: translate(-50%, -50%);
-            animation: slapMotion 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        @keyframes slapMotion {
-            0% { opacity: 0; transform: translate(-15%, -75%) rotate(32deg) scale(1.3); }
-            35% { opacity: 1; transform: translate(-55%, -45%) rotate(-18deg) scale(0.95); }
-            100% { opacity: 0; transform: translate(-65%, -35%) rotate(-24deg) scale(0.85); }
-        }
-
-        /* Effetto impatto 💥 */
-        .slap-boom {
-            position: absolute;
-            font-size: 28px;
-            line-height: 1;
-            z-index: 24;
-            pointer-events: none;
-            transform: translate(-50%, -50%);
-            animation: boomPop 0.45s ease-out forwards;
-        }
-
-        @keyframes boomPop {
-            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
-            40% { opacity: 1; transform: translate(-50%, -50%) scale(1.25); }
-            100% { opacity: 0; transform: translate(-50%, -50%) scale(1.5); }
-        }
-
-        /* Popup scritta schiaffo */
-        .slap-label {
-            position: absolute;
+            width: 8px;
+            height: 8px;
+            border: 1.5px solid var(--ink);
             z-index: 30;
             pointer-events: none;
-            background: #0f1c3f;
-            color: #fde68a;
-            border: 1.5px solid #38bdf8;
-            border-radius: 999px;
-            padding: 4px 11px;
-            font-size: 13px;
-            font-weight: 800;
-            box-shadow: 0 4px 14px rgba(2, 6, 23, 0.65);
-            transform: translate(-50%, -50%);
-            animation: popSlapText 0.8s ease-out forwards;
+            animation: burstOut 0.85s ease-out forwards;
         }
 
-        @keyframes popSlapText {
-            0% { opacity: 0; transform: translate(-50%, -20%) scale(0.75); }
-            25% { opacity: 1; transform: translate(-50%, -65%) scale(1.08); }
-            100% { opacity: 0; transform: translate(-50%, -135%) scale(0.95); }
+        @keyframes burstOut {
+            0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+            100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.6) rotate(160deg); }
         }
 
-        /* Coriandoli stellati vittoria */
-        .confetti {
-            position: absolute;
-            top: -14px;
-            font-size: 14px;
-            line-height: 1;
-            z-index: 35;
-            pointer-events: none;
-            animation: confettiDrop 1.15s ease-in forwards;
-        }
-
-        @keyframes confettiDrop {
-            0% { transform: translateY(0) rotate(0deg) scale(0.85); opacity: 1; }
-            100% { transform: translateY(310px) rotate(180deg) scale(1.15); opacity: 0; }
-        }
-
-        /* ================= SCHERMATA 2: ORARIO SABATO & VILLA ADRIANA ================= */
-        .section-block {
-            margin-bottom: 18px;
-        }
-
-        .section-title {
-            font-size: 16.5px;
-            font-weight: 800;
-            color: #f8fafc;
-            margin-bottom: 10px;
-            line-height: 1.3;
-        }
-
-        .time-card {
-            background: rgba(15, 28, 63, 0.88);
-            border: 1.5px solid rgba(125, 211, 252, 0.3);
-            border-radius: 18px;
-            padding: 14px;
-        }
-
-        .time-input-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .time-label {
-            font-size: 13.5px;
-            font-weight: 700;
-            color: var(--sky-light);
-        }
-
-        .time-input {
-            background: #070d1f;
-            color: #fde68a;
-            border: 1.5px solid #38bdf8;
-            border-radius: 13px;
-            padding: 9px 14px;
-            font-size: 18px;
-            font-weight: 800;
-            font-family: inherit;
-            outline: none;
-            color-scheme: dark;
-            box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
-        }
-
-        .time-input:focus {
-            border-color: #fde68a;
-            box-shadow: 0 0 16px rgba(253, 230, 138, 0.35);
-        }
-
-        /* Curiosità Villa Adriana */
-        .facts-list {
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-        }
-
-        .fact-card {
-            background: rgba(15, 28, 63, 0.85);
-            border: 1.5px solid rgba(125, 211, 252, 0.24);
-            border-radius: 15px;
-            padding: 12px 14px;
-            box-shadow: inset 0 0 14px rgba(7, 13, 31, 0.45);
-        }
-
-        .fact-desc {
-            font-size: 13px;
-            line-height: 1.44;
-            color: #e2e8f0;
-            font-weight: 600;
-        }
-
-        .error-text {
-            display: none;
-            color: #fda4af;
-            font-size: 13px;
-            font-weight: 700;
+        /* ================= SCHERMATA INTERMEDIA: COLLAGE ================= */
+        .collage-screen {
             text-align: center;
-            margin-bottom: 10px;
-            background: rgba(244, 63, 94, 0.14);
-            border: 1px solid rgba(253, 164, 175, 0.35);
-            border-radius: 12px;
-            padding: 8px 12px;
         }
 
-        .submit-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .btn-whatsapp {
-            width: 100%;
-            border: none;
-            border-radius: 16px;
-            padding: 15px 18px;
-            font-size: 15.5px;
-            font-weight: 800;
-            color: #ffffff;
-            background: linear-gradient(135deg, #10b981 0%, #0284c7 100%);
-            box-shadow: 0 10px 22px -6px rgba(14, 165, 233, 0.45);
-            cursor: pointer;
-            transition: transform 0.14s ease;
-            touch-action: manipulation;
-        }
-
-        .btn-whatsapp:active {
-            transform: scale(0.97);
-        }
-
-        .btn-copy {
-            width: 100%;
-            background: rgba(56, 189, 248, 0.12);
-            border: 1.5px solid rgba(125, 211, 252, 0.3);
-            color: var(--sky-light);
-            border-radius: 14px;
-            padding: 11px 14px;
-            font-size: 13px;
-            font-weight: 800;
-            cursor: pointer;
-            touch-action: manipulation;
-        }
-
-        .btn-copy:active {
-            transform: scale(0.98);
-        }
-
-        .btn-back {
-            width: 100%;
-            background: transparent;
-            border: 1px dashed rgba(148, 163, 184, 0.35);
-            color: var(--text-muted);
-            border-radius: 14px;
-            padding: 10px 14px;
-            font-size: 12.5px;
+        .collage-subtitle {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 11.5px;
             font-weight: 700;
-            cursor: pointer;
-            touch-action: manipulation;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--ink-soft);
+            margin-bottom: 12px;
+        }
+
+        .collage-frame {
+            margin: 12px 0 18px;
+            padding: 14px 12px 18px;
+            background: var(--cream);
+            border: 1.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        /* Collage sfalsato in stile fanzine (non a griglia rigida) */
+        .interactive-collage-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px 8px;
+        }
+
+        /* Carta interattiva a due strati: foto sopra che si sfila via + domanda sotto */
+        .photo-card {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            border: 1.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            background: var(--paper-alt);
+            overflow: hidden;
+            text-align: left;
+            flex: 0 0 auto;
+        }
+
+        .photo-card.card-1 {
+            width: 53%;
+            transform: rotate(-2.5deg);
             margin-top: 2px;
         }
 
-        .btn-back:active {
-            transform: scale(0.98);
+        .photo-card.card-2 {
+            width: 43%;
+            transform: rotate(3.2deg);
+            margin-top: 18px;
         }
 
-        .summary-box {
-            display: none;
-            margin-top: 12px;
-            background: rgba(7, 13, 31, 0.78);
-            border: 1px solid rgba(125, 211, 252, 0.3);
-            border-radius: 14px;
-            padding: 12px;
-            font-size: 13px;
-            line-height: 1.45;
-            color: #e2e8f0;
-            white-space: pre-line;
-            font-weight: 600;
+        .photo-card.card-3 {
+            width: 45%;
+            transform: rotate(2.1deg);
+            margin-top: -4px;
+            margin-left: 2%;
         }
 
-        /* Toast notifica copia */
-        .toast {
-            position: fixed;
-            bottom: 22px;
-            left: 50%;
-            transform: translateX(-50%) translateY(20px);
-            background: #0f1c3f;
-            color: #f8fafc;
-            border: 1.5px solid #38bdf8;
-            padding: 10px 18px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 800;
-            box-shadow: 0 10px 25px rgba(2, 6, 23, 0.8);
+        .photo-card.card-4 {
+            width: 50%;
+            transform: rotate(-3.4deg);
+            margin-top: 14px;
+        }
+
+        .photo-card.card-5 {
+            width: 86%;
+            aspect-ratio: 2.15 / 1;
+            transform: rotate(1.4deg);
+            margin: 6px auto 0;
+        }
+
+        .card-question-layer {
+            position: absolute;
+            inset: 0;
+            padding: 10px 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: var(--paper);
+            z-index: 1;
+        }
+
+        .card-q-text {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 11.5px;
+            line-height: 1.28;
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .card-q-input {
+            width: 100%;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ink);
+            background: var(--cream);
+            border: 1.5px solid var(--ink);
+            padding: 6px;
+            outline: none;
+            color-scheme: light;
+        }
+
+        .card-q-input:focus {
+            background: #FFF9E6;
+        }
+
+        .card-photo-layer {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            border: none;
+            background: var(--paper-alt);
+            cursor: pointer;
+            z-index: 2;
+            transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease;
+            transform-origin: center center;
+            touch-action: manipulation;
+        }
+
+        .card-photo-layer img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+
+        .tap-badge {
+            position: absolute;
+            right: 6px;
+            bottom: 6px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--ink);
+            background: rgba(255, 253, 248, 0.92);
+            border: 1.2px solid var(--ink);
+            padding: 2px 6px;
+            pointer-events: none;
+        }
+
+        .photo-card.revealed .card-photo-layer {
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.22s ease, transform 0.22s ease;
-            z-index: 100;
         }
 
-        .toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
+        .photo-card[data-dir="tl"].revealed .card-photo-layer {
+            transform: translate(-115%, -40%) rotate(-14deg);
+        }
+
+        .photo-card[data-dir="tr"].revealed .card-photo-layer {
+            transform: translate(115%, -40%) rotate(14deg);
+        }
+
+        .photo-card[data-dir="bl"].revealed .card-photo-layer {
+            transform: translate(-115%, 40%) rotate(12deg);
+        }
+
+        .photo-card[data-dir="br"].revealed .card-photo-layer {
+            transform: translate(115%, 40%) rotate(-12deg);
+        }
+
+        .photo-card[data-dir="extra"].revealed .card-photo-layer {
+            transform: translateY(-115%) rotate(-8deg);
+        }
+
+        .img-fallback-label {
+            position: absolute;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--ink-soft);
+            text-align: center;
+            background: repeating-linear-gradient(
+                -45deg,
+                var(--paper-alt),
+                var(--paper-alt) 8px,
+                var(--paper) 8px,
+                var(--paper) 16px
+            );
+        }
+
+        /* ================= SCHERMATA 2: CHIUSURA ================= */
+        .outro-screen {
+            text-align: center;
+            padding: 26px 8px;
+        }
+
+        .outro-card {
+            margin: 18px 0 22px;
+            padding: 24px 18px;
+            background: var(--cream);
+            border: 1.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            transform: rotate(-1deg);
+        }
+
+        .outro-text {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(22px, 6.2vw, 28px);
+            line-height: 1.25;
+            color: var(--bordeaux);
+            font-weight: 400;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            font-family: "Courier New", Courier, monospace;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            touch-action: manipulation;
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .btn-wa {
+            background: var(--sage);
+            color: #FFFFFF;
+        }
+
+        .btn-back {
+            background: var(--cream);
+            color: var(--ink);
+        }
+
+        .btn-no {
+            background: var(--bordeaux);
+            color: #FFFFFF;
+        }
+
+        .no-prompt {
+            margin-top: 12px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--bordeaux);
+            background: var(--cream);
+            border: 1.5px solid var(--bordeaux);
+            padding: 10px 12px;
+            display: none;
+        }
+
+        .no-prompt.visible {
+            display: block;
+        }
+
+        .fullscreen-doom {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--ink);
+            color: var(--paper);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 28px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: clamp(22px, 6.5vw, 36px);
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .fullscreen-doom.active {
+            display: flex;
         }
     </style>
 </head>
 <body>
 
-    <!-- Cielo stellato sullo sfondo -->
-    <div class="night-sky" aria-hidden="true">
-        <div class="star s1"></div>
-        <div class="star s2"></div>
-        <div class="star s3"></div>
-        <div class="star s4"></div>
-        <div class="star s5"></div>
-        <div class="star s6"></div>
-        <div class="star s7"></div>
-        <div class="star s8"></div>
-        <div class="star s9"></div>
-        <div class="star s10"></div>
-    </div>
-
-    <main class="card">
-        <!-- Header condiviso notturno -->
-        <header class="header-row">
-            <span class="badge">Per Emma!</span>
-            <span class="night-tag" aria-hidden="true">🌙</span>
-        </header>
-
-        <!-- Onda notturna azzurro luna -->
-        <svg class="wave-divider" viewBox="0 0 360 12" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0,6 Q30,1 60,6 T120,6 T180,6 T240,6 T300,6 T360,6" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
-        </svg>
-
-        <!-- ================================================= -->
-        <!-- SCHERMATA 1: MINI-GIOCO SVEGLIA SAMUELE (PROFILO) -->
-        <!-- ================================================= -->
+    <main class="zine-page">
+        <!-- ======================================================= -->
+        <!-- SCHERMATA 1: TITOLO + MINI-GIOCO DRAG & PULL            -->
+        <!-- ======================================================= -->
         <section id="screen-1" class="screen active">
-            <div class="game-bar">
-                <p class="game-heading">Samuele dorme come sempre!!! Sveglialo! 👋</p>
-                <span id="slap-counter" class="counter-pill">0 / 5</span>
+            <h1 class="headline">Raggio di sole!! <em>Tutte le sberle</em> non mi hanno svegliato!!</h1>
+            <p class="lead">tirami via dai libri</p>
+
+            <div class="stage-wrap">
+                <div id="drag-arena" class="drag-arena">
+                    <div class="floor-line" aria-hidden="true"></div>
+
+                    <!-- Linea elastica che lega Samuele ai libri -->
+                    <svg class="tether-svg" viewBox="0 0 400 215" preserveAspectRatio="none" aria-hidden="true">
+                        <line id="tether-line" x1="78" y1="145" x2="112" y2="145" stroke="#7F1D1D" stroke-width="2.2" stroke-dasharray="5 4"/>
+                    </svg>
+
+                    <!-- Pila di libri + lampada + tazza caffè sulla sinistra -->
+                    <svg class="books-zone" viewBox="0 0 92 112" aria-hidden="true">
+                        <path d="M18,52 L28,22 L44,18" fill="none" stroke="#14110F" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M38,14 L52,22 L42,29 Z" fill="#D97706" stroke="#14110F" stroke-width="1.8"/>
+                        <polygon points="42,29 52,22 76,56 26,56" fill="#FDE68A" opacity="0.28"/>
+                        <rect x="64" y="38" width="14" height="14" rx="2" fill="#FFFDF8" stroke="#14110F" stroke-width="1.6"/>
+                        <path d="M78,41 Q83,41 83,45 Q83,49 78,49" fill="none" stroke="#14110F" stroke-width="1.6"/>
+                        <path d="M68,34 Q66,30 69,26" fill="none" stroke="#4A4038" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
+                        <path d="M73,34 Q75,30 72,26" fill="none" stroke="#4A4038" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
+                        <rect x="6" y="88" width="76" height="18" rx="2" fill="#3F6212" stroke="#14110F" stroke-width="2"/>
+                        <line x1="12" y1="97" x2="74" y2="97" stroke="#FBF6EE" stroke-width="1.5" opacity="0.7"/>
+                        <rect x="10" y="69" width="68" height="19" rx="2" fill="#7F1D1D" stroke="#14110F" stroke-width="2"/>
+                        <line x1="18" y1="78" x2="68" y2="78" stroke="#F3EAD9" stroke-width="1.5" opacity="0.7"/>
+                        <rect x="8" y="51" width="62" height="18" rx="2" fill="#D97706" stroke="#14110F" stroke-width="2"/>
+                        <line x1="14" y1="60" x2="62" y2="60" stroke="#14110F" stroke-width="1.4" opacity="0.5"/>
+                    </svg>
+
+                    <!-- Samuele trascinabile -->
+                    <div id="samuele-actor" role="button" aria-label="Trascina Samuele via dai libri">
+                        <svg id="samuele-svg" viewBox="0 0 220 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Samuele che studia in stile lo-fi">
+                            <defs>
+                                <linearGradient id="lofiWindowGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#0E131A"/>
+                                    <stop offset="100%" stop-color="#1E242B"/>
+                                </linearGradient>
+                                <radialGradient id="lofiLampGlow" cx="38%" cy="48%" r="65%">
+                                    <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.55"/>
+                                    <stop offset="60%" stop-color="#F59E0B" stop-opacity="0.16"/>
+                                    <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+                                </radialGradient>
+                                <clipPath id="lofiCardClip">
+                                    <rect x="2" y="2" width="216" height="186" rx="14"/>
+                                </clipPath>
+                            </defs>
+                            <g clip-path="url(#lofiCardClip)">
+                                <rect x="0" y="0" width="220" height="190" fill="#2A2623"/>
+                                <rect x="14" y="10" width="160" height="106" fill="url(#lofiWindowGrad)" stroke="#46413C" stroke-width="3"/>
+                                <g stroke="#94A3B8" stroke-width="0.9" opacity="0.28" stroke-linecap="round">
+                                    <line x1="30" y1="16" x2="26" y2="44"/>
+                                    <line x1="56" y1="22" x2="52" y2="56"/>
+                                    <line x1="88" y1="14" x2="84" y2="46"/>
+                                    <line x1="118" y1="28" x2="114" y2="62"/>
+                                    <line x1="146" y1="18" x2="142" y2="50"/>
+                                    <line x1="42" y1="62" x2="38" y2="96"/>
+                                    <line x1="74" y1="58" x2="70" y2="88"/>
+                                    <line x1="104" y1="70" x2="100" y2="102"/>
+                                    <line x1="134" y1="64" x2="130" y2="96"/>
+                                </g>
+                                <rect x="10" y="114" width="168" height="10" fill="#D5D0C5" stroke="#14110F" stroke-width="1.5"/>
+                                <rect x="174" y="0" width="16" height="142" fill="#8C877C" stroke="#14110F" stroke-width="1.4"/>
+                                <g id="lofi-cat">
+                                    <path d="M84,116 C92,116 95,124 94,142" fill="none" stroke="#B45B2A" stroke-width="7" stroke-linecap="round"/>
+                                    <path d="M84,116 C92,116 95,124 94,142" fill="none" stroke="#14110F" stroke-width="1.3" stroke-linecap="round"/>
+                                    <g stroke="#3B1D0E" stroke-width="2" stroke-linecap="round">
+                                        <line x1="91" y1="125" x2="96" y2="125"/>
+                                        <line x1="91.5" y1="131" x2="96.5" y2="131"/>
+                                        <line x1="91.5" y1="137" x2="96.5" y2="137"/>
+                                    </g>
+                                    <path d="M26,115 C28,96 50,92 72,96 C84,99 88,108 86,115 Z" fill="#C26A36" stroke="#14110F" stroke-width="1.5"/>
+                                    <path d="M28,104 L30,90 L40,96 L50,89 L54,102 Z" fill="#C26A36" stroke="#14110F" stroke-width="1.4" stroke-linejoin="round"/>
+                                    <path d="M40,98 Q46,105 44,114 M54,96 Q60,104 58,114 M68,97 Q72,104 70,114" fill="none" stroke="#3B1D0E" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+                                </g>
+                                <g id="lofi-lamp">
+                                    <polygon points="8,56 58,42 135,148 0,148" fill="url(#lofiLampGlow)"/>
+                                    <path d="M0,26 L22,12 L28,22" fill="none" stroke="#8C5A3C" stroke-width="4" stroke-linecap="round"/>
+                                    <path d="M12,18 C22,8 40,14 48,28 L58,46 L6,58 L4,38 C4,28 8,22 12,18 Z" fill="#8C4227" stroke="#14110F" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <ellipse cx="32" cy="52" rx="25" ry="7" transform="rotate(-12 32 52)" fill="#FDE68A" stroke="#14110F" stroke-width="1.4"/>
+                                    <ellipse cx="32" cy="52" rx="12" ry="4" transform="rotate(-12 32 52)" fill="#FFFFFF"/>
+                                </g>
+                                <g id="lofi-plant">
+                                    <path d="M0,98 C8,86 18,90 14,104 C22,94 32,98 26,112 C18,114 6,114 0,112 Z" fill="#4D6B3C" stroke="#14110F" stroke-width="1.3"/>
+                                    <path d="M2,110 L26,110 L22,144 L4,144 Z" fill="#6E3B28" stroke="#14110F" stroke-width="1.5"/>
+                                    <rect x="0" y="108" width="28" height="6" rx="1.5" fill="#7D442E" stroke="#14110F" stroke-width="1.4"/>
+                                </g>
+                                <g id="lofi-books">
+                                    <path d="M28,136 L76,136 L82,146 L26,146 Z" fill="#2A4D69" stroke="#14110F" stroke-width="1.4"/>
+                                    <path d="M26,128 L72,128 L78,137 L24,137 Z" fill="#5A6351" stroke="#14110F" stroke-width="1.4"/>
+                                    <path d="M28,121 L68,121 L73,129 L26,129 Z" fill="#8C5332" stroke="#14110F" stroke-width="1.4"/>
+                                </g>
+                                <rect x="0" y="142" width="220" height="48" fill="#8E6842" stroke="#14110F" stroke-width="1.8"/>
+                                <line x1="0" y1="150" x2="220" y2="150" stroke="#735232" stroke-width="1.5" opacity="0.6"/>
+                                <g id="lofi-notebook">
+                                    <path d="M18,162 L76,154 L96,174 L30,184 Z" fill="#E8DEC8" stroke="#14110F" stroke-width="1.4"/>
+                                    <path d="M20,162 L44,180" stroke="#9C8E75" stroke-width="1.1"/>
+                                    <path d="M36,164 L64,160 M42,169 L72,165 M48,174 L76,170" stroke="#5C5346" stroke-width="1.1" stroke-linecap="round" opacity="0.65"/>
+                                    <path d="M6,176 L46,172 L58,188 L12,190 Z" fill="#F5EFE2" stroke="#14110F" stroke-width="1.2"/>
+                                </g>
+                                <g id="lofi-samuele">
+                                    <g id="sweat-drops" style="display: none;">
+                                        <path d="M102,48 Q106,54 102,58 Q98,54 102,48 Z" fill="#38BDF8" stroke="#14110F" stroke-width="1.1"/>
+                                        <path d="M158,40 Q162,46 158,50 Q154,46 158,40 Z" fill="#38BDF8" stroke="#14110F" stroke-width="1.1"/>
+                                    </g>
+                                    <path d="M138,110 C158,92 184,96 206,118 L220,148 L220,190 L118,190 L118,136 C122,124 130,116 138,110 Z" fill="#C9642A" stroke="#14110F" stroke-width="2"/>
+                                    <path d="M152,102 C164,114 176,128 190,148 L218,144 C202,118 184,102 164,99 Z" fill="#355B41" stroke="#14110F" stroke-width="1.5"/>
+                                    <path d="M138,150 L220,142 L220,164 L142,172 Z" fill="#355B41" stroke="#14110F" stroke-width="1.5"/>
+                                    <path d="M138,108 C144,98 158,94 166,100 L162,112 C154,110 144,112 138,118 Z" fill="#355B41" stroke="#14110F" stroke-width="1.6"/>
+                                    <path d="M138,140 C122,152 106,162 84,164 L78,180 C108,184 132,176 154,162 Z" fill="#C9642A" stroke="#14110F" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <path d="M78,162 L92,162 L90,180 L74,180 Z" fill="#355B41" stroke="#14110F" stroke-width="1.6"/>
+                                    <path d="M56,170 C54,162 64,158 76,162 L76,178 C66,180 58,178 56,170 Z" fill="#E9BE9E" stroke="#14110F" stroke-width="1.5"/>
+                                    <line x1="50" y1="178" x2="72" y2="152" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+                                    <path d="M130,96 L150,90 L158,108 L138,116 Z" fill="#DCAA86" stroke="#14110F" stroke-width="1.6"/>
+                                    <path d="M108,60 C102,70 100,82 102,90 C99,93 100,97 104,98 C105,103 106,108 112,110 C120,113 132,110 144,102 C152,96 158,84 156,70 C154,54 138,44 122,48 C115,50 111,55 108,60 Z" fill="#E9BE9E" stroke="#14110F" stroke-width="1.9"/>
+                                    <ellipse cx="143" cy="84" rx="5.5" ry="8" transform="rotate(-12 143 84)" fill="#DCAA86" stroke="#14110F" stroke-width="1.5"/>
+                                    <ellipse cx="117" cy="92" rx="6" ry="3.5" fill="#E11D48" opacity="0.22"/>
+                                    <g id="eyes-study">
+                                        <path d="M107,79 Q113,76 118,80" fill="none" stroke="#14110F" stroke-width="1.7" stroke-linecap="round"/>
+                                        <ellipse cx="113" cy="83" rx="2.2" ry="2.8" fill="#14110F"/>
+                                        <line x1="106" y1="73" x2="118" y2="75" stroke="#4A2E19" stroke-width="2" stroke-linecap="round"/>
+                                    </g>
+                                    <g id="eyes-panic" style="display: none;">
+                                        <circle cx="113" cy="82" r="4.5" fill="#FFFFFF" stroke="#14110F" stroke-width="1.4"/>
+                                        <circle cx="112" cy="82" r="1.9" fill="#14110F"/>
+                                        <path d="M105,71 Q112,67 119,71" fill="none" stroke="#4A2E19" stroke-width="2" stroke-linecap="round"/>
+                                    </g>
+                                    <g stroke="#14110F" stroke-width="2" fill="rgba(255,255,255,0.22)">
+                                        <circle cx="112" cy="83" r="8.5"/>
+                                        <line x1="120.5" y1="81" x2="142" y2="76" stroke-linecap="round"/>
+                                    </g>
+                                    <path id="mouth-study" d="M104,102 Q109,103 112,102" fill="none" stroke="#14110F" stroke-width="1.6" stroke-linecap="round"/>
+                                    <ellipse id="mouth-scream" cx="108" cy="103" rx="3.8" ry="4.5" fill="#7F1D1D" stroke="#14110F" stroke-width="1.4" style="display: none;"/>
+                                    <path id="mouth-smile" d="M103,101 Q109,107 115,100" fill="none" stroke="#14110F" stroke-width="1.7" stroke-linecap="round" style="display: none;"/>
+                                    <path d="M122,126 C118,118 114,114 110,112 L106,120 C110,126 116,134 126,136 Z" fill="#E9BE9E" stroke="#14110F" stroke-width="1.5" stroke-linejoin="round"/>
+                                    <path d="M114,114 C118,110 124,112 126,118 L122,124 L112,122 Z" fill="#E9BE9E" stroke="#14110F" stroke-width="1.4"/>
+                                    <path d="M114,122 L134,118 L138,132 L118,138 Z" fill="#355B41" stroke="#14110F" stroke-width="1.6"/>
+                                    <g fill="#42281A" stroke="#14110F" stroke-width="1.7" stroke-linejoin="round">
+                                        <path d="M106,68 C96,62 94,48 106,42 C108,30 124,24 138,30 C152,26 168,36 168,52 C172,62 168,78 158,86 C158,92 152,98 144,96 C148,88 150,80 144,76 C138,80 132,82 128,74 C122,68 114,66 106,68 Z"/>
+                                        <path d="M108,58 C98,60 94,68 101,73 C106,72 110,66 108,58 Z"/>
+                                        <path d="M118,52 C110,56 106,66 112,71 C118,68 122,60 118,52 Z"/>
+                                        <path d="M130,50 C124,56 122,64 128,68 C134,64 136,56 130,50 Z"/>
+                                    </g>
+                                </g>
+                            </g>
+                            <rect x="2" y="2" width="216" height="186" rx="14" fill="none" stroke="#14110F" stroke-width="2.2"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="pull-meter" aria-hidden="true">
+                    <div id="pull-meter-fill" class="pull-meter-fill"></div>
+                </div>
+                <p class="drag-hint">Tieni premuto su Samuele e trascina forte fino a &ldquo;FUORI&rdquo;</p>
             </div>
-
-            <!-- Barra di progresso dei 5 colpi -->
-            <div class="progress-track" aria-hidden="true">
-                <div id="slap-progress" class="progress-fill"></div>
-            </div>
-
-            <div id="sleep-arena">
-                <!-- Illustrazione SVG vista di PROFILO/LATERALE di Samuele che dorme di notte -->
-                <svg id="samuele-svg" viewBox="0 0 360 295" preserveAspectRatio="xMidYMid meet">
-                    <defs>
-                        <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stop-color="#fde68a" stop-opacity="0.45"/>
-                            <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
-                        </radialGradient>
-                        <linearGradient id="blanketGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#1d4ed8"/>
-                            <stop offset="55%" stop-color="#1e3a8a"/>
-                            <stop offset="100%" stop-color="#0f172a"/>
-                        </linearGradient>
-                    </defs>
-
-                    <!-- Finestra notturna sul muro dietro (a sinistra) -->
-                    <g id="night-window">
-                        <rect x="26" y="24" width="112" height="128" rx="12" fill="#060b19" stroke="#334155" stroke-width="4"/>
-                        <circle cx="64" cy="64" r="32" fill="url(#moonGlow)"/>
-                        <path d="M68,46 A18,18 0 1,0 82,76 A14,14 0 1,1 68,46 Z" fill="#fde68a"/>
-                        <circle cx="108" cy="48" r="2" fill="#ffffff"/>
-                        <circle cx="118" cy="76" r="1.5" fill="#bae6fd"/>
-                        <circle cx="48" cy="106" r="1.8" fill="#ffffff"/>
-                        <circle cx="102" cy="116" r="2" fill="#fde68a"/>
-                        <line x1="82" y1="24" x2="82" y2="152" stroke="#334155" stroke-width="3.5"/>
-                        <line x1="26" y1="88" x2="138" y2="88" stroke="#334155" stroke-width="3.5"/>
-                        <rect x="20" y="150" width="124" height="7" rx="3.5" fill="#475569"/>
-                    </g>
-
-                    <!-- Nuvoletta dei sogni con cavallo 🐴 -->
-                    <g id="dream-cloud">
-                        <circle cx="222" cy="128" r="4.5" fill="#1e293b" stroke="#7dd3fc" stroke-width="1.5"/>
-                        <circle cx="234" cy="112" r="7" fill="#1e293b" stroke="#7dd3fc" stroke-width="1.5"/>
-                        <path d="M248,46 C248,32 269,29 278,38 C288,28 312,32 314,47 C327,50 331,68 319,78 C323,91 306,101 293,95 C283,104 261,102 255,92 C240,94 232,78 241,66 C234,56 240,47 248,46 Z" fill="#162955" stroke="#7dd3fc" stroke-width="2"/>
-                        <text x="281" y="75" text-anchor="middle" font-size="29">🐴</text>
-                    </g>
-
-                    <!-- Zzz fluttuanti -->
-                    <g id="zzz-group" fill="#7dd3fc" font-weight="800">
-                        <text x="192" y="125" font-size="14" class="zzz-float">Z</text>
-                        <text x="176" y="106" font-size="18" class="zzz-float zzz-2">z</text>
-                        <text x="160" y="85" font-size="22" class="zzz-float zzz-3">Z</text>
-                    </g>
-
-                    <!-- Struttura letto vista laterale -->
-                    <rect x="314" y="132" width="16" height="150" rx="7" fill="#1e293b" stroke="#475569" stroke-width="2"/>
-                    <rect x="24" y="232" width="302" height="50" rx="10" fill="#0f172a" stroke="#334155" stroke-width="2"/>
-
-                    <!-- Cuscino morbido a destra -->
-                    <path d="M226,184 Q268,172 312,186 Q318,208 308,224 Q265,230 222,218 Q216,200 226,184 Z" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/>
-
-                    <!-- Samuele visto di PROFILO -->
-                    <g id="samuele-head">
-                        <rect x="206" y="192" width="24" height="22" rx="8" fill="#e5b899"/>
-                        <path d="M226,142 C252,142 266,162 262,188 C258,208 242,214 222,212 C208,211 198,206 196,198 C194,193 197,190 194,187 C189,184 188,180 194,175 C197,171 197,162 200,154 C205,145 215,142 226,142 Z" fill="#f3cbb0"/>
-                        <ellipse id="cheek-blush" cx="218" cy="186" rx="12" ry="8" fill="#f43f5e" opacity="0"/>
-
-                        <!-- Occhio chiuso (sonno) -->
-                        <path id="eye-sleeping" d="M201,171 Q208,176 215,171" stroke="#334155" stroke-width="2.3" fill="none" stroke-linecap="round"/>
-
-                        <!-- Occhio aperto sorpreso (al 5° schiaffo) -->
-                        <g id="eye-awake" style="display: none;">
-                            <circle cx="208" cy="170" r="5" fill="#ffffff"/>
-                            <circle cx="206" cy="170" r="2.6" fill="#0f172a"/>
-                            <path d="M201,161 Q208,157 215,161" stroke="#4a2e19" stroke-width="2" fill="none" stroke-linecap="round"/>
-                        </g>
-
-                        <!-- Occhiali quasi tondi visti di profilo -->
-                        <g stroke="#1e293b" stroke-width="2.3" fill="rgba(186, 230, 253, 0.24)">
-                            <rect x="196" y="161" width="22" height="19" rx="8.5"/>
-                            <line x1="218" y1="169" x2="237" y2="167" stroke-linecap="round"/>
-                        </g>
-
-                        <!-- Bocca sonno / sorpresa -->
-                        <path id="mouth-sleeping" d="M196,196 Q202,198 206,196" stroke="#9f5866" stroke-width="2" fill="none" stroke-linecap="round"/>
-                        <ellipse id="mouth-awake" cx="201" cy="197" rx="4.5" ry="5.5" fill="#e11d48" style="display: none;"/>
-
-                        <!-- Capelli castani mossi sulla fronte leggermente smezzati -->
-                        <path d="M226,136 C252,135 270,152 269,179 C268,195 258,205 246,204 C248,192 246,181 241,175 C238,181 233,183 231,176 C228,167 221,161 212,162 C204,163 196,167 192,163 C194,154 202,148 210,147 C205,146 199,149 196,153 C201,141 213,136 226,136 Z" fill="#4a2e19"/>
-                        <path d="M214,142 Q203,149 195,161 Q204,158 212,155 Q219,153 224,146 Z" fill="#5c3a21"/>
-                        <path d="M222,143 Q231,152 234,167 Q227,162 220,154 Z" fill="#3b2312"/>
-                    </g>
-
-                    <!-- Corpo sotto le coperte blu notte -->
-                    <path d="M36,214 Q115,184 214,196 Q226,210 220,236 L36,236 Z" fill="url(#blanketGrad)" stroke="#38bdf8" stroke-width="1.8"/>
-                    <path d="M196,195 Q212,195 218,202 Q222,218 214,236 L192,236 Q198,214 196,195 Z" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.5"/>
-                    <path d="M54,220 Q92,208 130,220 T184,220" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
-                </svg>
-            </div>
-
-            <p class="tap-hint">Schiaffeggia Samuele per svegliarlo!</p>
         </section>
 
-        <!-- ================================================= -->
-        <!-- SCHERMATA 2: ORARIO SABATO & CURIOSITÀ VILLA ADRIANA -->
-        <!-- ================================================= -->
-        <section id="screen-2" class="screen">
-            <!-- Selezione orario sabato -->
-            <div class="section-block">
-                <h2 class="section-title">Dimmi a che ora arriverai sabato!</h2>
-                <div class="time-card">
-                    <div class="time-input-row">
-                        <label for="arrivalTime" class="time-label">Scegli l'ora libera:</label>
-                        <input type="time" id="arrivalTime" class="time-input">
+        <!-- ======================================================= -->
+        <!-- SCHERMATA INTERMEDIA: COLLAGE FOTO GATTINI              -->
+        <!-- ======================================================= -->
+        <section id="screen-collage" class="screen collage-screen">
+            <h1 class="headline">eccomi qua!!</h1>
+            <p class="collage-subtitle">Tocca ogni foto per sfilarla via</p>
+
+            <div class="collage-frame">
+                <div class="interactive-collage-grid">
+                    <div class="photo-card card-1" data-dir="tl">
+                        <div class="card-question-layer">
+                            <label for="q-skate" class="card-q-text">mio fratello lavora dalle 23 alle 2 perciò ho macchina penso</label>
+                            <input type="text" id="q-skate" class="card-q-input" placeholder="risposta..." data-label="Macchina">
+                        </div>
+                        <button type="button" class="card-photo-layer" aria-label="Sfila la foto 1 per leggere la scritta">
+                            <img src="ab670219f60b040af7af8dfb9d7fe522.jpg" alt="Gattino 1" onerror="handleCollageImgError(this);">
+                            <span class="img-fallback-label">Foto 1</span>
+                            <span class="tap-badge">tocca</span>
+                        </button>
+                    </div>
+
+                    <div class="photo-card card-2" data-dir="tr">
+                        <div class="card-question-layer">
+                            <label for="q-rink" class="card-q-text">quando gli ho chiesto se mi lascia casa ieri ha fatto solo un verso strano e se ne è andato però penso di si</label>
+                            <input type="text" id="q-rink" class="card-q-input" placeholder="risposta..." data-label="Casa">
+                        </div>
+                        <button type="button" class="card-photo-layer" aria-label="Sfila la foto 2 per leggere la scritta">
+                            <img src="f1cb336838c0f683cda1cec7e9891bb6.jpg" alt="Gattino 2" onerror="handleCollageImgError(this);">
+                            <span class="img-fallback-label">Foto 2</span>
+                            <span class="tap-badge">tocca</span>
+                        </button>
+                    </div>
+
+                    <div class="photo-card card-3" data-dir="bl">
+                        <div class="card-question-layer">
+                            <label for="q-tivoli" class="card-q-text">dai possiamo vederci il pomeriggio e andare a villadriana</label>
+                            <input type="text" id="q-tivoli" class="card-q-input" placeholder="risposta..." data-label="Villadriana">
+                        </div>
+                        <button type="button" class="card-photo-layer" aria-label="Sfila la foto 3 per leggere la scritta">
+                            <img src="8f6dc2a6a8fc8a7bb2070120591bf6ce.jpg" alt="Gattino 3" onerror="handleCollageImgError(this);">
+                            <span class="img-fallback-label">Foto 3</span>
+                            <span class="tap-badge">tocca</span>
+                        </button>
+                    </div>
+
+                    <div class="photo-card card-4" data-dir="br">
+                        <div class="card-question-layer">
+                            <label for="q-skate-alt" class="card-q-text">oppure andare a pattinare!!</label>
+                            <input type="text" id="q-skate-alt" class="card-q-input" placeholder="risposta..." data-label="Pattinare">
+                        </div>
+                        <button type="button" class="card-photo-layer" aria-label="Sfila la foto 4 per leggere la scritta">
+                            <img src="427400066e7938214fa61f7d0f6bc600.jpg" alt="Gattino 4" onerror="handleCollageImgError(this);">
+                            <span class="img-fallback-label">Foto 4</span>
+                            <span class="tap-badge">tocca</span>
+                        </button>
+                    </div>
+
+                    <div class="photo-card card-5" data-dir="extra">
+                        <div class="card-question-layer" style="justify-content: center; align-items: center; text-align: center;">
+                            <p class="card-q-text" style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.35;">GUARDA CHE FACCIO<br>NON CHIAMARMI<br>CONCETTO</p>
+                        </div>
+                        <button type="button" class="card-photo-layer" aria-label="Sfila la foto 5">
+                            <img src="427400066e7938214fa61f7d0f6bc600.jpg" alt="Gattino 5" onerror="handleCollageImgError(this);">
+                            <span class="img-fallback-label">Foto 5</span>
+                            <span class="tap-badge">tocca</span>
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- 4 curiosità su Villa Adriana -->
-            <div class="section-block">
-                <h2 class="section-title">4 curiosità su Villa Adriana 🏛️</h2>
-                <div class="facts-list">
-                    <article class="fact-card">
-                        <p class="fact-desc">é il luogo ideale per parlare solamente e scoprire le bellezze del territorio tiburtino!!!</p>
-                    </article>
+            <div class="actions">
+                <button type="button" id="btn-continue" class="btn btn-wa">Continua</button>
+            </div>
+        </section>
 
-                    <article class="fact-card">
-                        <p class="fact-desc">L'imperatore Adriano era un grande appassionato di fleabag nel teatro della villa la metteva sempre in scena</p>
-                    </article>
-
-                    <article class="fact-card">
-                        <p class="fact-desc">si trova vicino casa di Samuele!</p>
-                    </article>
-
-                    <article class="fact-card">
-                        <p class="fact-desc">Adriano si era fatto costruire dei tunnel sotterranei per non essere disturbato mentre girava per la villa troppo me</p>
-                    </article>
-                </div>
+        <!-- ======================================================= -->
+        <!-- SCHERMATA 2: CHIUSURA                                   -->
+        <!-- ======================================================= -->
+        <section id="screen-2" class="screen outro-screen">
+            <div class="outro-card">
+                <p class="outro-text">spero di essermi guadagnato qualche bacetto ciao ciao!!!</p>
             </div>
 
-            <p id="error-text" class="error-text">Inserisci prima a che ora arriverai sabato 😊</p>
-
-            <div class="submit-stack">
-                <button type="button" id="btn-wa" class="btn-whatsapp">Invia su WhatsApp 💬</button>
-                <button type="button" id="btn-copy" class="btn-copy">Copia risposta 📋</button>
-                <button type="button" id="btn-back" class="btn-back">Torna a svegliare Samuele 😴</button>
+            <div class="actions">
+                <button type="button" id="btn-back-collage" class="btn btn-wa">Rivedi le foto</button>
+                <button type="button" id="btn-back" class="btn btn-back">Torna ai libri</button>
+                <button type="button" id="btn-no" class="btn btn-no">NO non voglio uscire con te</button>
             </div>
 
-            <div id="summary-box" class="summary-box"></div>
+            <p id="no-prompt" class="no-prompt" aria-live="polite"></p>
         </section>
     </main>
 
-    <!-- Toast conferma copia -->
-    <div id="toast" class="toast">Risposta copiata negli appunti! ✅</div>
+    <div id="fullscreen-doom" class="fullscreen-doom" aria-live="assertive">
+        ahaahahah é successo lo hai fatto...non si può più tornare indietro...il tuo prossimo messaggio dovrà essere per dirgli addio...
+    </div>
 
     <script>
-        // Inserisci qui il tuo numero con prefisso internazionale senza '+' (es. "393331234567")
-        const PHONE_NUMBER = "";
+        const arena = document.getElementById("drag-arena");
+        const samuele = document.getElementById("samuele-actor");
+        const tetherLine = document.getElementById("tether-line");
+        const meterFill = document.getElementById("pull-meter-fill");
+        const mouthStudy = document.getElementById("mouth-study");
+        const mouthScream = document.getElementById("mouth-scream");
+        const mouthSmile = document.getElementById("mouth-smile");
+        const eyesStudy = document.getElementById("eyes-study");
+        const eyesPanic = document.getElementById("eyes-panic");
+        const sweatDrops = document.getElementById("sweat-drops");
 
-        // Stato Mini-gioco
-        let slaps = 0;
-        const totalSlaps = 5;
-        let wokeUp = false;
-        let lastTapTime = 0;
-        const slapWords = ["SLAP!", "BASTA STUDIARE!!!", "SVEGLIA!", "PAAAM!", "CI SEI?!"];
+        const RESISTANCE = 0.85;
+        const ESCAPE_THRESHOLD = 0.78;
+        const phrases = [
+            "DEVO STUDIARE",
+            "LA TUTINAAAA",
+            "LO FACCIO PER IL BRAND",
+            "LA TUTINAAAA",
+            "NON TI SOPPORTO",
+            "LA TUTINAAAA",
+            "BASTA!",
+            "LA TUTINAAAA",
+            "HO UN ESAME!"
+        ];
 
-        // Helper anti-doppio trigger per pointerdown + click
-        function bindTap(element, handler) {
-            let pointerHandled = false;
-            element.addEventListener("pointerdown", function (e) {
-                if (e.pointerType === "mouse" && e.button !== 0) return;
-                pointerHandled = true;
-                handler(e);
-            });
-            element.addEventListener("click", function (e) {
-                if (pointerHandled) {
-                    pointerHandled = false;
-                    return;
-                }
-                handler(e);
-            });
+        let maxDragX = 160;
+        let currentX = 0;
+        let isDragging = false;
+        let escaped = false;
+        let pointerStartX = 0;
+        let lastBubbleTime = 0;
+        let phraseIndex = 0;
+
+        function measureBounds() {
+            const arenaWidth = arena.clientWidth || 360;
+            const actorWidth = samuele.offsetWidth || 112;
+            const baseLeft = 62;
+            maxDragX = Math.max(125, arenaWidth - baseLeft - actorWidth - 14);
         }
 
         function switchScreen(id) {
@@ -730,209 +887,232 @@
             document.getElementById(id).classList.add("active");
         }
 
-        function updateCounterUI() {
-            document.getElementById("slap-counter").textContent = slaps + " / " + totalSlaps;
-            const pct = Math.min(100, (slaps / totalSlaps) * 100);
-            document.getElementById("slap-progress").style.width = pct + "%";
+        function renderState(x) {
+            currentX = Math.max(0, Math.min(x, maxDragX));
+            const progress = maxDragX > 0 ? currentX / maxDragX : 0;
+
+            samuele.style.transform = "translateX(" + currentX + "px)";
+            meterFill.style.width = Math.min(100, (progress / ESCAPE_THRESHOLD) * 100) + "%";
+            if (tetherLine) {
+                tetherLine.setAttribute("x2", String(112 + currentX * 0.9));
+            }
+
+            if (escaped) {
+                mouthStudy.style.display = "none";
+                mouthScream.style.display = "none";
+                mouthSmile.style.display = "block";
+                eyesStudy.style.display = "block";
+                eyesPanic.style.display = "none";
+                sweatDrops.style.display = "none";
+            } else if (progress > 0.12) {
+                mouthStudy.style.display = "none";
+                mouthScream.style.display = "block";
+                mouthSmile.style.display = "none";
+                eyesStudy.style.display = "none";
+                eyesPanic.style.display = "block";
+                sweatDrops.style.display = "block";
+            } else {
+                mouthStudy.style.display = "block";
+                mouthScream.style.display = "none";
+                mouthSmile.style.display = "none";
+                eyesStudy.style.display = "block";
+                eyesPanic.style.display = "none";
+                sweatDrops.style.display = "none";
+            }
         }
 
-        // Gestione schiaffi a Samuele
-        function handleSlap(event) {
-            if (wokeUp) return;
-
+        function spawnBubble() {
             const now = Date.now();
-            if (now - lastTapTime < 90) return;
-            lastTapTime = now;
+            if (now - lastBubbleTime < 460) return;
+            lastBubbleTime = now;
 
-            slaps++;
-            if (slaps > totalSlaps) slaps = totalSlaps;
-            updateCounterUI();
+            const text = phrases[phraseIndex % phrases.length];
+            phraseIndex++;
 
-            const arena = document.getElementById("sleep-arena");
-            const rect = arena.getBoundingClientRect();
-            const x = (event && typeof event.clientX === "number")
-                ? (event.clientX - rect.left)
-                : (rect.width * 0.6);
-            const y = (event && typeof event.clientY === "number")
-                ? (event.clientY - rect.top)
-                : (rect.height * 0.6);
+            const bubble = document.createElement("div");
+            const colorClass = (phraseIndex % 3 === 0) ? "bordeaux" : (phraseIndex % 3 === 1 ? "sage" : "");
+            bubble.className = "comic-bubble " + colorClass;
+            bubble.textContent = text;
 
-            // Animazione shake della scena
-            arena.classList.remove("shake-hit");
-            void arena.offsetWidth;
-            arena.classList.add("shake-hit");
+            const isTutina = (text === "LA TUTINAAAA");
+            const onLeft = isTutina ? false : (phraseIndex % 2 === 0);
+            bubble.style.left = onLeft ? "4px" : "auto";
+            bubble.style.right = onLeft ? "auto" : "4px";
+            bubble.style.top = (6 + Math.random() * 44) + "px";
+            bubble.style.setProperty("--rot", (onLeft ? -3 : 3) + "deg");
 
-            // Rossore progressivo guancia
-            const blushOpacity = Math.min(0.88, slaps * 0.18);
-            document.getElementById("cheek-blush").setAttribute("opacity", String(blushOpacity));
-
-            // Effetto impatto 💥
-            const boom = document.createElement("div");
-            boom.className = "slap-boom";
-            boom.textContent = "💥";
-            boom.style.left = x + "px";
-            boom.style.top = y + "px";
-            arena.appendChild(boom);
+            arena.appendChild(bubble);
             setTimeout(function () {
-                if (boom.parentNode) boom.parentNode.removeChild(boom);
-            }, 460);
-
-            // Mano animata 👋
-            const hand = document.createElement("div");
-            hand.className = "slap-hand";
-            hand.textContent = "👋";
-            hand.style.left = x + "px";
-            hand.style.top = y + "px";
-            arena.appendChild(hand);
-            setTimeout(function () {
-                if (hand.parentNode) hand.parentNode.removeChild(hand);
-            }, 430);
-
-            // Scritta comica popup
-            const label = document.createElement("div");
-            label.className = "slap-label";
-            label.textContent = slapWords[slaps - 1] || "SLAP!";
-            const safeX = Math.min(Math.max(x, 54), (arena.clientWidth || 320) - 54);
-            const safeY = Math.max(y - 18, 30);
-            label.style.left = safeX + "px";
-            label.style.top = safeY + "px";
-            arena.appendChild(label);
-            setTimeout(function () {
-                if (label.parentNode) label.parentNode.removeChild(label);
-            }, 820);
-
-            if (slaps >= totalSlaps) {
-                wakeUpSamuele();
-            }
+                if (bubble.parentNode) bubble.parentNode.removeChild(bubble);
+            }, 1080);
         }
 
-        function wakeUpSamuele() {
-            wokeUp = true;
-
-            // Samuele apre l'occhio sorpreso, spariscono sogno e Zzz
-            document.getElementById("eye-sleeping").style.display = "none";
-            document.getElementById("mouth-sleeping").style.display = "none";
-            document.getElementById("eye-awake").style.display = "block";
-            document.getElementById("mouth-awake").style.display = "block";
-            document.getElementById("dream-cloud").style.display = "none";
-            document.getElementById("zzz-group").style.display = "none";
-
-            // Coriandoli stellati
-            const arena = document.getElementById("sleep-arena");
-            const starIcons = ["⭐", "✨", "🌟", "💫"];
-            for (let i = 0; i < 28; i++) {
-                const star = document.createElement("div");
-                star.className = "confetti";
-                star.textContent = starIcons[i % starIcons.length];
-                star.style.left = (Math.random() * 94) + "%";
-                star.style.animationDelay = (Math.random() * 0.25) + "s";
-                arena.appendChild(star);
+        function triggerVictoryBurst() {
+            const colors = ["#7F1D1D", "#D97706", "#3F6212", "#C2410C"];
+            for (let i = 0; i < 18; i++) {
+                const dot = document.createElement("div");
+                dot.className = "burst-dot";
+                dot.style.background = colors[i % colors.length];
+                dot.style.left = (62 + maxDragX + 46) + "px";
+                dot.style.top = "92px";
+                const angle = (Math.PI * 2 * i) / 18;
+                const dist = 42 + Math.random() * 48;
+                dot.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+                dot.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+                arena.appendChild(dot);
                 setTimeout(function () {
-                    if (star.parentNode) star.parentNode.removeChild(star);
-                }, 1450);
+                    if (dot.parentNode) dot.parentNode.removeChild(dot);
+                }, 900);
             }
-
-            setTimeout(function () {
-                switchScreen("screen-2");
-            }, 1100);
         }
 
-        function resetSamueleGame() {
-            slaps = 0;
-            wokeUp = false;
-            updateCounterUI();
-            document.getElementById("cheek-blush").setAttribute("opacity", "0");
-            document.getElementById("eye-sleeping").style.display = "block";
-            document.getElementById("mouth-sleeping").style.display = "block";
-            document.getElementById("eye-awake").style.display = "none";
-            document.getElementById("mouth-awake").style.display = "none";
-            document.getElementById("dream-cloud").style.display = "block";
-            document.getElementById("zzz-group").style.display = "block";
+        function completeEscape() {
+            escaped = true;
+            isDragging = false;
+            samuele.classList.remove("dragging");
+            arena.classList.remove("straining");
+            renderState(maxDragX);
+            triggerVictoryBurst();
+            setTimeout(function () {
+                switchScreen("screen-collage");
+            }, 850);
+        }
+
+        function startDrag(clientX) {
+            if (escaped) return;
+            measureBounds();
+            isDragging = true;
+            pointerStartX = clientX;
+            samuele.classList.add("dragging");
+            arena.classList.add("straining");
+            spawnBubble();
+        }
+
+        function moveDrag(clientX) {
+            if (!isDragging || escaped) return;
+            const rawDelta = Math.max(0, clientX - pointerStartX);
+            const draggedX = rawDelta * RESISTANCE;
+            renderState(draggedX);
+
+            if (draggedX > 18) {
+                spawnBubble();
+            }
+
+            if (draggedX >= maxDragX * ESCAPE_THRESHOLD) {
+                completeEscape();
+            }
+        }
+
+        function endDrag() {
+            if (!isDragging) return;
+            isDragging = false;
+            samuele.classList.remove("dragging");
+            arena.classList.remove("straining");
+            if (!escaped) {
+                renderState(0);
+            }
+        }
+
+        samuele.addEventListener("pointerdown", function (e) {
+            if (e.pointerType === "mouse" && e.button !== 0) return;
+            startDrag(e.clientX);
+        });
+        window.addEventListener("pointermove", function (e) {
+            if (isDragging) moveDrag(e.clientX);
+        });
+        window.addEventListener("pointerup", endDrag);
+        window.addEventListener("pointercancel", endDrag);
+
+        samuele.addEventListener("touchstart", function (e) {
+            if (e.touches && e.touches[0]) {
+                startDrag(e.touches[0].clientX);
+            }
+        }, { passive: true });
+        window.addEventListener("touchmove", function (e) {
+            if (isDragging && e.touches && e.touches[0]) {
+                moveDrag(e.touches[0].clientX);
+            }
+        }, { passive: true });
+        window.addEventListener("touchend", endDrag);
+        window.addEventListener("touchcancel", endDrag);
+
+        samuele.addEventListener("mousedown", function (e) {
+            if (e.button !== 0) return;
+            startDrag(e.clientX);
+        });
+        window.addEventListener("mousemove", function (e) {
+            if (isDragging) moveDrag(e.clientX);
+        });
+        window.addEventListener("mouseup", endDrag);
+
+        window.addEventListener("resize", function () {
+            measureBounds();
+            renderState(escaped ? maxDragX : 0);
+        });
+
+        function handleCollageImgError(img) {
+            img.style.display = "none";
+            const fallback = img.parentElement.querySelector(".img-fallback-label");
+            if (fallback) fallback.style.display = "flex";
+        }
+
+        const photoCards = document.querySelectorAll(".photo-card");
+        for (let i = 0; i < photoCards.length; i++) {
+            const card = photoCards[i];
+            const photoBtn = card.querySelector(".card-photo-layer");
+            const input = card.querySelector(".card-q-input");
+            if (photoBtn) {
+                photoBtn.addEventListener("click", function () {
+                    card.classList.add("revealed");
+                    if (input) {
+                        setTimeout(function () {
+                            input.focus();
+                        }, 360);
+                    }
+                });
+            }
+        }
+
+        document.getElementById("btn-continue").addEventListener("click", function () {
+            switchScreen("screen-2");
+        });
+
+        document.getElementById("btn-back-collage").addEventListener("click", function () {
+            switchScreen("screen-collage");
+        });
+
+        document.getElementById("btn-back").addEventListener("click", function () {
+            escaped = false;
+            isDragging = false;
+            measureBounds();
+            renderState(0);
             switchScreen("screen-1");
-        }
-
-        // Collegamento arena mini-gioco
-        bindTap(document.getElementById("sleep-arena"), handleSlap);
-
-        // Gestione selettore orario libero
-        const timeInput = document.getElementById("arrivalTime");
-
-        timeInput.addEventListener("input", function () {
-            document.getElementById("error-text").style.display = "none";
         });
 
-        function checkTime() {
-            if (!timeInput.value) {
-                document.getElementById("error-text").style.display = "block";
-                timeInput.focus();
-                return false;
+        let noPressCount = 0;
+        const btnNo = document.getElementById("btn-no");
+        const noPrompt = document.getElementById("no-prompt");
+        const fullscreenDoom = document.getElementById("fullscreen-doom");
+
+        btnNo.addEventListener("click", function () {
+            noPressCount++;
+            if (noPressCount === 1) {
+                noPrompt.textContent = "sei sicura...";
+                noPrompt.classList.add("visible");
+            } else if (noPressCount === 2) {
+                noPrompt.textContent = "non si potrà tornare indietro";
+                noPrompt.classList.add("visible");
+            } else {
+                fullscreenDoom.classList.add("active");
             }
-            document.getElementById("error-text").style.display = "none";
-            return true;
-        }
-
-        function buildMessage() {
-            return (
-                "Ciao! Ho svegliato Samuele 👋\n" +
-                "• Sabato arrivo alle: " + timeInput.value + " 🏛️"
-            );
-        }
-
-        function revealSummary(text) {
-            const box = document.getElementById("summary-box");
-            box.textContent = text;
-            box.style.display = "block";
-        }
-
-        function showToast(text) {
-            const toast = document.getElementById("toast");
-            toast.textContent = text;
-            toast.classList.add("show");
-            setTimeout(function () {
-                toast.classList.remove("show");
-            }, 2200);
-        }
-
-        // Invio su WhatsApp
-        bindTap(document.getElementById("btn-wa"), function () {
-            if (!checkTime()) return;
-            const msg = buildMessage();
-            revealSummary(msg);
-            const cleanPhone = PHONE_NUMBER.replace(/\D/g, "");
-            const waUrl = "https://wa.me/" + cleanPhone + "?text=" + encodeURIComponent(msg);
-            window.open(waUrl, "_blank");
         });
 
-        // Copia risposta negli appunti
-        bindTap(document.getElementById("btn-copy"), function () {
-            if (!checkTime()) return;
-            const msg = buildMessage();
-            revealSummary(msg);
-
-            const temp = document.createElement("textarea");
-            temp.value = msg;
-            temp.style.position = "fixed";
-            temp.style.opacity = "0";
-            document.body.appendChild(temp);
-            temp.focus();
-            temp.select();
-
-            try {
-                document.execCommand("copy");
-                showToast("Risposta copiata negli appunti! ✅");
-            } catch (err) {
-                showToast("Seleziona il testo qui sotto 📋");
-            }
-
-            document.body.removeChild(temp);
+        window.addEventListener("load", function () {
+            measureBounds();
+            renderState(0);
         });
-
-        // Torna a svegliare Samuele
-        bindTap(document.getElementById("btn-back"), function () {
-            resetSamueleGame();
-        });
+        measureBounds();
+        renderState(0);
     </script>
 </body>
 </html>
-```
-
